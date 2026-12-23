@@ -41,6 +41,7 @@
     { code: 'MX', name: 'Mexico', flag: '🇲🇽', region: 'Americas', aff: ['Mexico', 'México'],
       stats: S(8014, 4599, 6.32, 3.27),
       registry: L('RNEC — Registro Nacional de Ensayos Clínicos (COFEPRIS)', 'https://www.gob.mx/cofepris/acciones-y-programas/ensayos-clinicos-protocolos-de-investigacion-en-seres-humanos-397098'), regulator: L('COFEPRIS', 'https://www.gob.mx/cofepris'),
+      patientOrg: L('AMANC (children with cancer)', 'https://www.amanc.org/'),
       groups: [
         G('Instituto Nacional de Cancerología', 'Mexico City', 'National cancer institute; its hematology service treats adults with acute leukemia.', 'https://incan.salud.gob.mx/', 'INCan'),
         G('Hospital Infantil de México Federico Gómez', 'Mexico City', 'National pediatric referral hospital with published research on childhood ALL.', 'https://www.himfg.edu.mx/', 'HIMFG'),
@@ -191,8 +192,8 @@
     // ---------------- Middle East & Africa ----------------
     { code: 'TR', name: 'Türkiye', flag: '🇹🇷', region: 'Middle East & Africa', aff: ['Turkey', 'Türkiye'],
       stats: S(6546, 3954, 6.64, 3.54),
-      registry: L('TİTCK Clinical Trials Portal', 'https://kap.titck.gov.tr/'), regulator: L('TİTCK — Turkish Medicines and Medical Devices Agency', 'https://www.titck.gov.tr/'),
-      guideline: L('Turkish Society of Hematology', 'https://www.thd.org.tr/'),
+      registry: L('TİTCK Clinical Trials Portal', 'https://www.titck.gov.tr/kap'), regulator: L('TİTCK — Turkish Medicines and Medical Devices Agency', 'https://www.titck.gov.tr/'),
+      guideline: L('Turkish Society of Hematology', 'https://www.thd.org.tr/'), patientOrg: L('LÖSEV (children with leukemia)', 'https://www.losev.org.tr/'),
       groups: [
         G('Turkish Society of Hematology', 'Ankara', 'Its Acute Leukemia Working Group runs the national AML registry; publishes national guidelines.', 'https://www.thd.org.tr/', 'THD')
       ] },
@@ -229,7 +230,7 @@
     { code: 'NG', name: 'Nigeria', flag: '🇳🇬', region: 'Middle East & Africa',
       stats: S(1987, 1436, 1.33, 1.01),
       registry: PACTR, regulator: L('NAFDAC', 'https://nafdac.gov.ng/'),
-      guideline: L('Nigerian Society for Haematology and Blood Transfusion', 'https://nshbt.org.ng/'),
+      patientOrg: L('Project PINK BLUE (general cancer support and patient navigation)', 'https://projectpinkblue.org/'),
       groups: [
         G('Obafemi Awolowo University Teaching Hospitals Complex', 'Ile-Ife', 'National center providing free imatinib for CML through an international access program since 2003.', 'https://oauthc.com/', 'OAUTHC Ile-Ife'),
         G('University College Hospital', 'Ibadan', 'Teaching hospital with published acute leukemia case series.', 'https://uch-ibadan.org.ng/', 'UCH Ibadan')
@@ -257,7 +258,7 @@
     'MX|INCan': [['INCan: Leucemia linfoblástica aguda', 'https://incan.salud.gob.mx/p/info/canceres-hematologicos/leucemia-linfoblastica-aguda']],
     'MX|HIMFG': [['Boletín Médico del Hospital Infantil de México, 2012', 'https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S1665-11462012000300012']],
     'MX|GTLA': [['Consenso de leucemia mieloide aguda en México, Gaceta Médica de México 2022', 'https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S0016-38132022000900001']],
-    'BR|USP Ribeirão Preto / IC-APL': [['Rego et al., Blood 2013', P(23493766)]],
+    'BR|USP Ribeirão Preto / IC-APL': [['Powell, commentary on the IC-APL results. Blood 2013', P(23493766)], ['IC-APL report, Revista Brasileira de Hematologia e Hemoterapia', 'https://www.scielo.br/j/rbhh/a/y4zrWHfkx8mGxqrPcMLPXRD/?lang=en']],
     'BR|Boldrini / GBTLI': [['Centro Infantil Boldrini', 'https://www.boldrini.org.br/posts/boldrini-um-exemplo-de-ser']],
     'BR|INCA': [['INCA: Leucemia', 'https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/leucemia']],
     'AR|GATLA': [['GATLA: Sobre nosotros', 'https://gatla.com.ar/sobre-nosotros/'], ['GATLA: ALLIC-BFM 2022', 'https://gatla.com.ar/allic-bfm-2022/']],
@@ -307,7 +308,7 @@
     'TR|THD': [['Turkish AML registry report', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12565015/']],
     'IR|Shariati Hospital': [['Ghavamzadeh et al., arsenic trioxide in APL', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3652510/']],
     'IR|Shiraz': [['Shiraz transplant program report, 2002', P(11876117)]],
-    'SA|KFSHRC': [['KFSHRC Oncology Centre', 'https://services.kfshrc.edu.sa/en/home/hospitals/riyadh/oncologycentreadults']],
+    'SA|KFSHRC': [['KFSHRC Oncology Centre', 'https://www.kfshrc.edu.sa/']],
     'SA|SSBMT': [['Saudi AML consensus, JCO Global Oncology 2021', P(34343012)]],
     'IL|Israeli AL Working Group': [['Blood Advances 2025', 'https://ashpublications.org/bloodadvances/article/9/7/1544/534344/']],
     'IL|Weizmann': [['Blood 1987', 'https://ashpublications.org/blood/article-abstract/69/3/971/164976/']],

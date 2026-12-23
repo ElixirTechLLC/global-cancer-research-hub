@@ -1,7 +1,11 @@
-// Daily snapshot job: builds the per-cancer updates feed (new trials, status changes, results posted, FDA approvals)
-// and the drug pipeline tables from ClinicalTrials.gov and openFDA. Run by .github/workflows/snapshot.yml; no dependencies.
-//   node scripts/snapshot.mjs            (all cancers)
+// Daily snapshot job. Builds, per cancer: the updates feed (new trials, status changes, results posted, FDA approvals)
+// and the "drugs in open trials" table, plus a drug status file (FDA label and EMA authorisation).
+// Sources: ClinicalTrials.gov API, FDA oncology approvals list, openFDA, EMA medicines data.
+// Run by .github/workflows/snapshot.yml; no dependencies.
+//   node scripts/snapshot.mjs            (all enabled cancers)
 //   node scripts/snapshot.mjs leukemia   (one cancer)
+// Exit code 1 = a critical check failed and nothing should be published.
+// Non-critical problems are written to meta.json `warnings`; the workflow publishes the data and then fails, so the owner is emailed.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,27 +16,40 @@ const CT = 'https://clinicaltrials.gov/api/v2/studies';
 const OPEN = ['RECRUITING', 'NOT_YET_RECRUITING', 'ENROLLING_BY_INVITATION', 'ACTIVE_NOT_RECRUITING'];
 const FIELDS = 'NCTId,BriefTitle,OverallStatus,Phase,StudyFirstPostDate,LastUpdatePostDate,ResultsFirstPostDate,InterventionName,InterventionType,LeadSponsorName,Condition,StudyType';
 const WINDOW_DAYS = 90;
-const TODAY = new Date().toISOString().slice(0, 10);
+const NOW = new Date();
+const TODAY = NOW.toISOString().slice(0, 10);
 const SINCE = new Date(Date.now() - WINDOW_DAYS * 864e5).toISOString().slice(0, 10);
 const PHASE_RANK = { PHASE4: 4, PHASE3: 3, PHASE2: 2, PHASE1: 1, EARLY_PHASE1: 0.5, NA: 0 };
 const GENERIC = ['placebo', 'standard of care', 'standard therapy', 'standard treatment', 'chemotherapy', 'best supportive care', 'supportive care', 'usual care', 'saline', 'vehicle', 'control', 'no intervention', 'observation', 'questionnaire', 'biospecimen', 'biomarker analysis', 'laboratory', 'radiation', 'radiotherapy', "investigator's choice", "physician's choice", 'treatment of physician', 'sham', 'conventional', 'surgery', 'blood draw', 'sample collection', 'quality of life'];
+const UA = 'Mozilla/5.0 (compatible; global-cancer-research-hub snapshot; non-commercial, once daily)';
+const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
+const warnings = [];
+const fail = (msg) => { console.error(`CRITICAL: ${msg}`); process.exitCode = 1; };
 
-// Load the cancer tree from the browser data file.
+// Load the cancer tree and site settings from the browser data file.
 const window = {};
 new Function('window', readFileSync(join(ROOT, 'data', 'cancers.js'), 'utf8'))(window);
 const enabled = window.SITE_CONFIG?.cancers;
 const ROOTS = window.CANCERS.filter((c) => !c.soon && (!enabled || enabled.includes(c.slug)));
 const only = process.argv[2];
 
+// Hand-checked drug names (data/drug-names.json): aliases merged into one drug, supportive-care drugs, and non-drug entries.
+const curation = existsSync(join(ROOT, 'data', 'drug-names.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'drug-names.json'), 'utf8')) : { drugs: [], generic: [] };
+const ALIAS = new Map();
+for (const d of curation.drugs) for (const a of [d.name, ...(d.aliases || []), ...(d.brands || []), ...(d.codes || [])]) ALIAS.set(normDrug(a), d);
+const DROP = new Set((curation.generic || []).map((x) => normDrug(x)));
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function getJSON(url, tries = 3) {
+async function get(url, { tries = 3, ua = UA, text = false } = {}) {
   for (let i = 1; ; i++) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'global-cancer-research-hub snapshot (non-profit, daily)' } });
+      const r = await fetch(url, { headers: { 'User-Agent': ua, Accept: text ? 'text/html' : 'application/json' }, signal: AbortSignal.timeout(60000) });
+      if (r.status === 404 && !text) return null;                 // openFDA answers 404 for "no match"
+      if (r.status === 429) { const err = new Error('rate limited'); err.rateLimited = true; throw err; }
       if (!r.ok) throw new Error(`${r.status} ${url.slice(0, 120)}`);
-      return await r.json();
+      return text ? await r.text() : await r.json();
     } catch (err) {
-      if (i >= tries) throw err;
+      if (err.rateLimited || i >= tries) throw err;
       await sleep(2000 * i);
     }
   }
@@ -46,7 +63,7 @@ async function fetchAll(params) {
   do {
     const p = new URLSearchParams({ ...params, pageSize: '1000', fields: FIELDS });
     if (pageToken) p.set('pageToken', pageToken);
-    const d = await getJSON(`${CT}?${p}`);
+    const d = await get(`${CT}?${p}`);
     out.push(...(d.studies || []).map(slim));
     pageToken = d.nextPageToken;
     await sleep(300);
@@ -74,32 +91,34 @@ async function statusesFor(ids) {
   const out = {};
   for (let i = 0; i < ids.length; i += 100) {
     const p = new URLSearchParams({ 'filter.ids': ids.slice(i, i + 100).join(','), pageSize: '100', fields: 'NCTId,OverallStatus,LastUpdatePostDate,BriefTitle,Phase,Condition' });
-    for (const t of (await getJSON(`${CT}?${p}`)).studies || []) { const s = slim(t); out[s.id] = s; }
+    for (const t of (await get(`${CT}?${p}`)).studies || []) { const s = slim(t); out[s.id] = s; }
     await sleep(300);
   }
   return out;
 }
 
-// Drug name normalisation for the pipeline table.
+// Drug name normalisation for the drugs table.
 function normDrug(name) {
-  let s = name.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, ' ');
+  let s = String(name).toLowerCase().replace(/\(.*?\)|\[.*?\]/g, ' ');
   s = s.replace(/\b\d+(\.\d+)?\s*(mg|mcg|µg|ug|g|ml|%|iu|units?)\b.*$/, '');
   s = s.replace(/\b(injection|injections|tablet|tablets|capsule|capsules|oral|intravenous|iv|sc|subcutaneous|infusion|solution|suspension|dose|doses|low[- ]dose|high[- ]dose|reduced[- ]dose|arm [a-z]|cohort \w+|level \d+)\b/g, ' ');
-  s = s.replace(/[^a-z0-9+\- ]/g, ' ').replace(/\s+/g, ' ').trim();
-  return s;
+  return s.replace(/[^a-z0-9+\- ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
-const isGeneric = (s) => !s || s.length < 3 || GENERIC.some((g) => s.includes(g));
+const isGeneric = (s) => !s || s.length < 3 || DROP.has(s) || GENERIC.some((g) => s.includes(g));
 
-function buildPipeline(open) {
+function buildDrugs(open) {
   const drugs = {};
   for (const t of open) {
     if (t.type !== 'INTERVENTIONAL') continue;
     const seen = new Set();
     for (const raw of t.drugs) {
-      const key = normDrug(raw);
-      if (isGeneric(key) || seen.has(key)) continue;
+      const norm = normDrug(raw);
+      if (isGeneric(norm)) continue;
+      const cur = ALIAS.get(norm);
+      const key = cur ? `c:${cur.name}` : norm;
+      if (seen.has(key)) continue;
       seen.add(key);
-      const d = (drugs[key] ||= { key, names: {}, trials: 0, phases: {}, sponsors: new Set(), ids: [] });
+      const d = (drugs[key] ||= { key, cur, names: {}, trials: 0, phases: {}, sponsors: new Set(), ids: [] });
       d.names[raw.trim()] = (d.names[raw.trim()] || 0) + 1;
       d.trials++;
       d.phases[t.phase || 'NA'] = (d.phases[t.phase || 'NA'] || 0) + 1;
@@ -108,20 +127,23 @@ function buildPipeline(open) {
     }
   }
   return Object.values(drugs)
+    // Keep every curated drug; for unrecognised names require two trials, which removes most one-off free-text entries.
+    .filter((d) => d.cur || d.trials >= 2)
     .map((d) => ({
-      key: d.key,
-      name: Object.entries(d.names).sort((a, b) => b[1] - a[1])[0][0],
+      name: d.cur ? d.cur.name : Object.entries(d.names).sort((a, b) => b[1] - a[1])[0][0],
+      search: d.cur ? [d.cur.name, ...(d.cur.brands || []), ...(d.cur.codes || [])].slice(0, 6) : undefined,
+      category: d.cur?.category || 'unreviewed',
+      discontinued: d.cur?.discontinued || undefined,
       trials: d.trials,
       top: Object.keys(d.phases).reduce((a, b) => (PHASE_RANK[b] > PHASE_RANK[a] ? b : a)),
       phases: d.phases,
       sponsors: d.sponsors.size,
       ids: d.ids.sort((a, b) => (PHASE_RANK[b.phase] || 0) - (PHASE_RANK[a.phase] || 0)).slice(0, 6).map((x) => x.id)
     }))
-    .sort((a, b) => b.trials - a.trials || (PHASE_RANK[b.top] || 0) - (PHASE_RANK[a.top] || 0))
-    .slice(0, 120);
+    .sort((a, b) => b.trials - a.trials || (PHASE_RANK[b.top] || 0) - (PHASE_RANK[a.top] || 0));
 }
 
-const eventKey = (ev) => `${ev.type}:${ev.id || ev.app}:${ev.to || ''}`;
+const eventKey = (ev) => `${ev.type}:${ev.id || ev.url}:${ev.to || ''}`;
 function mergeEvents(prev, fresh) {
   const map = new Map(prev.filter((ev) => ev.date >= SINCE).map((ev) => [eventKey(ev), ev]));
   for (const ev of fresh) if (ev.date && ev.date >= SINCE) map.set(eventKey(ev), ev);
@@ -137,8 +159,12 @@ async function runCancer(root) {
 
   const statePath = join(OUT, 'state', `${root.slug}.json`);
   const prev = readJSON(statePath, { date: null, trials: {} });
-  const cur = Object.fromEntries(open.map((t) => [t.id, { status: t.status, phase: t.phase, updated: t.updated, title: t.title, cond: t.cond }]));
+  // Check before anything is written: an empty or wildly different result means the source is misbehaving.
+  const before = Object.keys(prev.trials).length;
+  if (!open.length) throw new Error('no open trials returned');
+  if (before && Math.abs(open.length - before) / before > 0.4) throw new Error(`open-trial count changed from ${before} to ${open.length} in one day`);
 
+  const cur = Object.fromEntries(open.map((t) => [t.id, { status: t.status, phase: t.phase, updated: t.updated, title: t.title, cond: t.cond }]));
   const events = [];
   for (const t of open) if (t.first >= SINCE) events.push({ type: 'new', date: t.first, status: t.status, ...brief(t) });
   for (const t of withResults) events.push({ type: 'results', date: t.results, status: t.status, ...brief(t) });
@@ -162,72 +188,156 @@ async function runCancer(root) {
 
   const feedPath = join(OUT, 'feed', `${root.slug}.json`);
   const prevFeed = readJSON(feedPath, { events: [] });
-  const feed = { date: TODAY, since: SINCE, previous: prev.date, open: open.length, events: mergeEvents(prevFeed.events || [], events) };
-  writeJSON(feedPath, feed);
-  writeJSON(join(OUT, 'pipeline', `${root.slug}.json`), { date: TODAY, open: open.filter((t) => t.type === 'INTERVENTIONAL').length, drugs: buildPipeline(open) });
-  writeJSON(statePath, { date: TODAY, trials: cur });
-  console.log(`[${root.slug}] feed: ${feed.events.length} events (${events.filter((e) => e.type === 'new').length} new, ${events.filter((e) => e.type === 'status').length} status, ${withResults.length} results)`);
-  return feed;
+  // Approvals are rebuilt from the FDA list in a later step; carry forward only ones that came from that list.
+  const kept = (prevFeed.events || []).filter((ev) => ev.type !== 'approval' || ev.src === 'fda-list');
+  const feed = { date: TODAY, since: SINCE, previous: prev.date, open: open.length, approvalsAsOf: prevFeed.approvalsAsOf || null, events: mergeEvents(kept, events) };
+  const drugs = buildDrugs(open);
+  return { root, feed, drugs, state: { date: TODAY, trials: cur }, interventional: open.filter((t) => t.type === 'INTERVENTIONAL').length };
 }
 
-// FDA approvals (US only): original approvals and efficacy supplements in the window, matched to cancers by the label's indications.
-const INDICATION_WORDS = { leukemia: ['leukemia', 'leukaemia'], lymphoma: ['lymphoma', 'macroglobulinemia'], myeloma: ['myeloma'], breast: ['breast cancer'], lung: ['lung cancer', 'non-small cell', 'small cell lung'], colorectal: ['colorectal', 'colon cancer', 'rectal cancer'], prostate: ['prostate cancer'], brain: ['glioma', 'glioblastoma', 'astrocytoma', 'brain tumor'] };
+// ---- FDA approvals: the agency's own list of oncology and hematologic-malignancy approval announcements.
+// Each row is one approval action with FDA's headline, so an entry is matched on what was approved, not on what a label mentions.
+const FDA_LIST = 'https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancer-hematologic-malignancies-approval-notifications';
+const CANCER_RE = {
+  leukemia: /leuk(a)?emia|\b(AML|CLL|CML|APL|B-ALL|T-ALL)\b/, lymphoma: /lymphoma|macroglobulinemia/i, myeloma: /myeloma/i, breast: /breast cancer/i,
+  lung: /lung cancer|\bNSCLC\b|\bSCLC\b/i, colorectal: /colorectal|colon cancer|rectal cancer/i, prostate: /prostate cancer/i, brain: /glioma|glioblastoma|astrocytoma|brain tumor/i
+};
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#039;|&rsquo;|&#8217;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 async function fdaApprovals() {
-  const since = SINCE.replace(/-/g, ''), today = TODAY.replace(/-/g, '');
-  const found = {};
-  let skip = 0, total = Infinity;
-  while (skip < total && skip < 3000) {
-    const p = new URLSearchParams({ search: `submissions.submission_status_date:[${since} TO ${today}] AND submissions.submission_status:AP`, limit: '100', skip: String(skip) });
-    const d = await getJSON(`https://api.fda.gov/drug/drugsfda.json?${p}`);
-    total = d.meta?.results?.total || 0;
-    for (const r of d.results || []) {
-      const subs = (r.submissions || []).filter((s) => s.submission_status === 'AP' && s.submission_status_date >= since && /^(EFFICACY|TYPE [1-4])/.test(s.submission_class_code || ''));
-      if (!subs.length) continue;
-      const app = r.application_number;
-      await sleep(300);
-      let label;
-      const brandName = r.openfda?.brand_name?.[0] || r.products?.[0]?.brand_name;
-      for (const q of [`openfda.application_number:"${app}"`, brandName ? `openfda.brand_name:"${brandName}"` : null].filter(Boolean)) {
-        try { label = (await getJSON(`https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=1`)).results?.[0]; } catch { label = null; }
-        if (label) break;
-        await sleep(300);
-      }
-      if (!label) continue;
-      const text = ((label?.indications_and_usage || []).join(' ')).toLowerCase();
-      if (!text) continue;
-      const names = r.openfda?.generic_name || label?.openfda?.generic_name || (r.products || []).map((x) => x.active_ingredients?.map((a) => a.name).join(' + ')).filter(Boolean);
-      const brand = (r.openfda?.brand_name || label?.openfda?.brand_name || [r.products?.[0]?.brand_name]).filter(Boolean)[0];
-      for (const [slug, words] of Object.entries(INDICATION_WORDS)) {
-        if (!words.some((w) => text.includes(w))) continue;
-        for (const s of subs) (found[slug] ||= []).push({
-          type: 'approval', date: `${s.submission_status_date.slice(0, 4)}-${s.submission_status_date.slice(4, 6)}-${s.submission_status_date.slice(6, 8)}`,
-          app, drug: brand || names?.[0] || app, generic: (names || []).slice(0, 2).join(', ').toLowerCase(), sponsor: r.sponsor_name,
-          kind: s.submission_type === 'ORIG' ? 'Original approval' : `Supplement: ${s.submission_class_code_description || s.submission_class_code}`,
-          url: `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=${app.replace(/\D/g, '')}`
-        });
-      }
-    }
-    skip += 100;
-    await sleep(300);
+  const html = await get(FDA_LIST, { text: true, ua: BROWSER_UA });
+  const rows = [...html.matchAll(/<tr[^>]*>\s*<td[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g)];
+  const all = [];
+  for (const [, href, rawTitle, rawDesc] of rows) {
+    const title = strip(rawTitle), desc = strip(rawDesc);
+    const m = /On (\w+) (\d{1,2}), (\d{4})/.exec(desc);
+    if (!m || !MONTHS[m[1].toLowerCase()]) continue;
+    const date = `${m[3]}-${String(MONTHS[m[1].toLowerCase()]).padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+    // "…approved pirtobrutinib (Jaypirca, Eli Lilly and Company) for…"
+    const d = /(?:approved|approval to|approval for)\s+(?:an? )?(?:oral combination of )?([^()]{2,80}?)\s*\(([^,()]+),\s*([^()]+?)\)/i.exec(desc);
+    all.push({ type: 'approval', src: 'fda-list', date, kind: title, generic: d ? d[1].trim().toLowerCase() : '', drug: d ? d[2].trim() : '', sponsor: d ? d[3].trim() : '', url: href.startsWith('http') ? href : `https://www.fda.gov${href}`, text: `${title} ${desc.split('. ')[0]}` });
   }
-  return found;
+  // The page lists years of approvals; too few rows, or nothing recent, means its layout changed.
+  const yearAgo = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+  if (all.length < 50 || !all.some((x) => x.date >= yearAgo)) throw new Error(`FDA approvals list looked wrong (${all.length} rows parsed)`);
+  return all;
 }
 
-const roots = only ? ROOTS.filter((r) => r.slug === only) : ROOTS;
-const feeds = {};
-for (const root of roots) {
-  try { feeds[root.slug] = await runCancer(root); } catch (err) { console.error(`[${root.slug}] FAILED: ${err.message}`); process.exitCode = 1; }
+// ---- Drug status: FDA label (openFDA) and EU authorisation (EMA medicines data), cached and refreshed gradually.
+const LEUK = /leuk(a)?emia/i;
+const ymd = (s) => (s ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : '');
+async function fdaStatus(names) {
+  // Brand names first (labels for cell therapies and some combinations are only findable that way), then the generic name.
+  const [generic, ...others] = names;
+  const tries = [...others.map((b) => `openfda.brand_name:"${b}"`), `openfda.generic_name:"${generic}"`, ...others.map((b) => `"${b}"`)];
+  for (const q of tries) {
+    const d = await get(`https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=5`);
+    await sleep(350);
+    const results = d?.results || [];
+    // Prefer the original (NDA/BLA) application over generics (ANDA).
+    const label = results.find((r) => /^(NDA|BLA)/.test(r.openfda?.application_number?.[0] || '')) || (q.startsWith('"') ? results.find((r) => (r.indications_and_usage || []).length) : results[0]);
+    if (!label) continue;
+    const indic = (label.indications_and_usage || []).join(' ').replace(/^\s*1\s+INDICATIONS AND USAGE\s*/i, '').replace(/\(\s*\d+(\.\d+)?\s*\)/g, '').replace(/\s+/g, ' ').trim();
+    const o = label.openfda || {};
+    const out = { label: true, leukemia: LEUK.test(indic), brand: (o.brand_name || [])[0] || others[0] || '', maker: (o.manufacturer_name || [])[0] || '', app: (o.application_number || [])[0] || '', classes: (o.pharm_class_epc || []).map((x) => x.replace(/\s*\[EPC\]/, '')), indications: indic.slice(0, 900), setid: (o.spl_set_id || [])[0] || label.set_id || '', revised: ymd(label.effective_time) };
+    if (out.brand) {
+      // Earliest original approval across every application that carries this brand name (the first one may since be discontinued).
+      const f = await get(`https://api.fda.gov/drug/drugsfda.json?search=${encodeURIComponent(`products.brand_name:"${out.brand}"`)}&limit=20`);
+      await sleep(350);
+      const apps = (f?.results || []).filter((r) => /^(NDA|BLA)/.test(r.application_number));
+      const dates = apps.flatMap((r) => (r.submissions || []).filter((s) => s.submission_type === 'ORIG' && s.submission_status === 'AP').map((s) => ({ d: s.submission_status_date, app: r.application_number, sponsor: r.sponsor_name }))).sort((a, b) => (a.d < b.d ? -1 : 1));
+      if (dates[0]) { out.first = ymd(dates[0].d); out.developer = dates[0].sponsor; if (!out.app) out.app = dates[0].app; }
+    }
+    return out;
+  }
+  return { label: false };
 }
+async function emaIndex() {
+  const d = await get('https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json', { ua: BROWSER_UA });
+  const rows = (Array.isArray(d) ? d : d.data || []).filter((r) => r.category === 'Human');
+  if (rows.length < 1000) throw new Error(`EMA medicines list looked wrong (${rows.length} rows)`);
+  return rows;
+}
+function emaStatus(rows, names) {
+  const wanted = names.map((n) => n.toLowerCase());
+  const hits = rows.filter((r) => {
+    const inn = (r.international_non_proprietary_name_common_name || '').toLowerCase(), brand = (r.name_of_medicine || '').toLowerCase();
+    return wanted.some((w) => inn === w || brand === w || inn.split(/\s*[\/,]\s*|\s+and\s+/).includes(w));
+  });
+  if (!hits.length) return { listed: false };
+  // An originator product authorised for leukemia wins over generics and over other indications.
+  const score = (r) => (r.medicine_status === 'Authorised' ? 4 : 0) + (LEUK.test(`${r.therapeutic_indication} ${r.therapeutic_area_mesh}`) ? 2 : 0) + (r.generic === 'Yes' || r.biosimilar === 'Yes' ? 0 : 1);
+  const r = hits.sort((a, b) => score(b) - score(a))[0];
+  return { listed: true, name: r.name_of_medicine, status: r.medicine_status, leukemia: LEUK.test(`${r.therapeutic_indication} ${r.therapeutic_area_mesh}`), holder: r.marketing_authorisation_developer_applicant_holder, date: (r.marketing_authorisation_date || r.european_commission_decision_date || '').slice(0, 10).split('/').reverse().join('-'), url: r.medicine_url, indications: (r.therapeutic_indication || '').replace(/\s+/g, ' ').slice(0, 900) };
+}
+
+// =================== run ===================
+const roots = only ? ROOTS.filter((r) => r.slug === only) : ROOTS;
+const built = [];
+for (const root of roots) {
+  try { built.push(await runCancer(root)); } catch (err) { fail(`[${root.slug}] ${err.message}`); }
+}
+if (process.exitCode) { console.error('Stopping: nothing was written.'); process.exit(1); }
+
+// FDA approvals (non-critical: on failure the last good approvals stay and are marked stale).
 try {
   const approvals = await fdaApprovals();
-  for (const [slug, list] of Object.entries(approvals)) {
-    const feedPath = join(OUT, 'feed', `${slug}.json`);
-    const feed = readJSON(feedPath, null);
-    if (!feed) continue;
-    feed.events = mergeEvents(feed.events, list);
-    writeJSON(feedPath, feed);
-    console.log(`[${slug}] ${list.length} FDA approval events`);
+  for (const b of built) {
+    const re = CANCER_RE[b.root.slug];
+    const mine = re ? approvals.filter((a) => re.test(a.text)).map(({ text, ...rest }) => rest) : [];
+    b.feed.events = mergeEvents(b.feed.events.filter((ev) => ev.type !== 'approval'), mine);
+    b.feed.approvalsAsOf = TODAY;
+    console.log(`[${b.root.slug}] ${b.feed.events.filter((ev) => ev.type === 'approval').length} FDA approvals in window`);
   }
-} catch (err) { console.error(`FDA step failed: ${err.message}`); }
-writeJSON(join(OUT, 'meta.json'), { date: TODAY, since: SINCE, windowDays: WINDOW_DAYS, cancers: ROOTS.map((r) => r.slug) });
-console.log('done', TODAY);
+} catch (err) {
+  warnings.push(`FDA approvals list could not be read (${err.message}); approvals shown are from the last successful run.`);
+}
+
+// Drug status (non-critical, cached).
+const statusPath = join(OUT, 'drugs.json');
+const status = readJSON(statusPath, { drugs: {} });
+let ema = null;
+try { ema = await emaIndex(); } catch (err) { warnings.push(`EMA medicines data could not be read (${err.message}); EU status shown is from the last successful run.`); }
+const wantedDrugs = new Map();
+for (const b of built) for (const d of b.drugs) if (!wantedDrugs.has(d.name)) wantedDrugs.set(d.name, d);
+const stale = (e) => !e || !e.checked || (Date.now() - new Date(e.checked).getTime()) / 864e5 > 30;
+let budget = Number(process.env.FDA_LOOKUPS || 150), limited = false;
+for (const [name, d] of wantedDrugs) {
+  const entry = (status.drugs[name] ||= {});
+  const names = d.search || [name];
+  if (ema) entry.ema = emaStatus(ema, names);
+  if (stale(entry) && budget > 0 && !limited) {
+    try { entry.fda = await fdaStatus(names); entry.checked = TODAY; budget--; }
+    catch (err) { if (err.rateLimited) { limited = true; warnings.push('openFDA rate limit reached; remaining drug statuses will be refreshed on the next run.'); } else console.error(`fda ${name}: ${err.message}`); }
+  }
+}
+status.date = TODAY;
+status.emaAsOf = ema ? TODAY : status.emaAsOf || null;
+
+// Attach status to each drugs table and group it.
+for (const b of built) {
+  for (const d of b.drugs) {
+    const st = status.drugs[d.name] || {};
+    d.fda = st.fda ? (st.fda.label ? (st.fda.leukemia ? 'leukemia' : 'other') : 'none') : 'unchecked';
+    d.ema = st.ema ? (st.ema.listed && st.ema.status === 'Authorised' ? (st.ema.leukemia ? 'leukemia' : 'other') : 'none') : 'unchecked';
+    d.group = d.category === 'supportive' ? 'supportive' : (b.root.slug === 'leukemia' && (d.fda === 'leukemia' || d.ema === 'leukemia')) ? 'approved' : 'experimental';
+  }
+}
+
+// Final checks, then write everything.
+for (const b of built) {
+  if (!b.drugs.length) fail(`[${b.root.slug}] drugs table is empty`);
+  if (!b.feed.events.length) fail(`[${b.root.slug}] updates feed is empty`);
+}
+if (process.exitCode) { console.error('Stopping: nothing was written.'); process.exit(1); }
+for (const b of built) {
+  writeJSON(join(OUT, 'feed', `${b.root.slug}.json`), b.feed);
+  writeJSON(join(OUT, 'pipeline', `${b.root.slug}.json`), { date: TODAY, open: b.interventional, drugs: b.drugs });
+  writeJSON(join(OUT, 'state', `${b.root.slug}.json`), b.state);
+  const n = (t) => b.feed.events.filter((ev) => ev.type === t).length;
+  console.log(`[${b.root.slug}] feed ${b.feed.events.length} events (${n('new')} new, ${n('status')} status, ${n('results')} results, ${n('approval')} approvals); ${b.drugs.length} drugs`);
+}
+writeJSON(statusPath, status);
+writeJSON(join(OUT, 'meta.json'), { date: TODAY, generatedAt: NOW.toISOString(), since: SINCE, windowDays: WINDOW_DAYS, cancers: ROOTS.map((r) => r.slug), warnings });
+for (const w of warnings) console.warn(`WARNING: ${w}`);
+console.log('done', TODAY, warnings.length ? `with ${warnings.length} warning(s)` : 'clean');

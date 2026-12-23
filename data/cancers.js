@@ -3,7 +3,15 @@
 // POC content: must be reviewed by a qualified hematologist/oncologist before public launch.
 // homeFocus: null = all cancers on the home page; 'leukemia' = the leukemia-focused home page.
 // cancers: which cancers the site shows (and the daily snapshot covers). Remove the list, or set it to null, to show every cancer defined below.
-window.SITE_CONFIG = { homeFocus: 'leukemia', cancers: ['leukemia'] };
+window.SITE_CONFIG = {
+  homeFocus: 'leukemia',
+  cancers: ['leukemia'],
+  // Fill these in before public launch; the About, Privacy and disease pages read them.
+  // publisher: { name: '', about: '', funding: '', conflicts: '', contact: '' }
+  publisher: null,
+  // review: { name: '', credentials: '', date: 'YYYY-MM-DD' }
+  review: null
+};
 
 window.CANCERS = [
   {
@@ -339,7 +347,21 @@ window.CANCERS = [
 
 // Biomarkers and genetic features offered as search filters, per cancer. These are search keywords, not a classification.
 window.BIOMARKERS = {
-  leukemia: ['FLT3', 'NPM1', 'IDH1', 'IDH2', 'TP53', 'KMT2A', 'BCR-ABL1', 'T315I', 'CEBPA', 'RUNX1', 'MRD', 'CD19', 'CD22', 'CD33', 'CD123', 'CD7', 'BRAF', 'IGHV', 'menin'],
+  // Entries are either a plain keyword or { label, q } where q is the registry search expression with alternative spellings.
+  leukemia: [
+    { label: 'FLT3 (any)', q: 'FLT3' },
+    { label: 'FLT3-ITD', q: '"FLT3-ITD" OR "FLT3 ITD" OR "FLT3/ITD" OR "internal tandem duplication"' },
+    { label: 'FLT3-TKD', q: '"FLT3-TKD" OR "FLT3 TKD" OR "FLT3/TKD" OR "tyrosine kinase domain mutation" OR D835' },
+    { label: 'NPM1', q: 'NPM1 OR nucleophosmin' },
+    'IDH1', 'IDH2',
+    { label: 'TP53', q: 'TP53 OR p53' },
+    { label: 'KMT2A (MLL)', q: 'KMT2A OR "MLL rearrangement" OR "MLL-rearranged" OR "11q23"' },
+    { label: 'BCR::ABL1 (Philadelphia)', q: '"BCR-ABL1" OR "BCR::ABL1" OR "BCR-ABL" OR "BCR/ABL" OR "Philadelphia chromosome" OR "Philadelphia positive" OR "Ph-positive" OR "t(9;22)"' },
+    'T315I', 'CEBPA', 'RUNX1',
+    { label: 'MRD', q: 'MRD OR "measurable residual disease" OR "minimal residual disease"' },
+    'CD19', 'CD22', 'CD33', 'CD123', 'CD7', 'BRAF',
+    { label: 'IGHV', q: 'IGHV OR "immunoglobulin heavy chain"' }
+  ],
   lymphoma: ['CD20', 'CD30', 'CD19', 'BCL2', 'MYC', 'EZH2', 'BTK', 'TP53', 'EBV', 'PD-L1'],
   myeloma: ['BCMA', 'GPRC5D', 'FcRH5', 'CD38', 'del(17p)', 't(4;14)', 't(11;14)', 'high-risk cytogenetics', 'MRD'],
   breast: ['HER2', 'hormone receptor', 'estrogen receptor', 'triple negative', 'BRCA', 'PIK3CA', 'ESR1', 'PD-L1', 'HER2-low', 'Ki-67'],
@@ -353,7 +375,7 @@ window.BIOMARKERS = {
 // including common alternative spellings. These are changes to whole chromosomes or large pieces of them, not gene mutations.
 window.CHROMOSOME_CHANGES = {
   leukemia: [
-    { label: 'Philadelphia chromosome t(9;22)', q: '"Philadelphia chromosome" OR "Philadelphia positive" OR "Ph-positive" OR "t(9;22)"' },
+    { label: 'Philadelphia chromosome t(9;22)', q: '"Philadelphia chromosome" OR "Philadelphia positive" OR "Ph-positive" OR "t(9;22)" OR "BCR-ABL1" OR "BCR::ABL1" OR "BCR-ABL" OR "BCR/ABL"' },
     { label: 't(8;21)', q: '"t(8;21)" OR "RUNX1-RUNX1T1"' },
     { label: 'inv(16)', q: '"inv(16)" OR "t(16;16)" OR "CBFB-MYH11"' },
     { label: 't(15;17)', q: '"t(15;17)" OR "PML-RARA"' },
@@ -369,4 +391,18 @@ window.CHROMOSOME_CHANGES = {
     { label: 'Hyperdiploidy', q: 'hyperdiploid OR hyperdiploidy' },
     { label: 'Hypodiploidy', q: 'hypodiploid OR hypodiploidy' }
   ]
+};
+
+// Subtype searches. A subtype named too narrowly as the registry "condition" misses trials that enrol the parent disease
+// and name the subtype only in their title or eligibility text. So each subtype searches its parent condition and requires
+// one of these phrases anywhere in the record, including the eligibility criteria. Keys are the subtype's `term`.
+window.SUBTYPE_SEARCH = {
+  'B-cell Acute Lymphoblastic Leukemia': { cond: 'Acute Lymphoblastic Leukemia', any: '"B-ALL" OR "B-cell acute lymphoblastic" OR "B-cell ALL" OR "B lymphoblastic" OR "B-lymphoblastic" OR "B-lineage" OR "B-cell precursor" OR "precursor B" OR "B-precursor" OR "BCP-ALL"' },
+  'T-cell Acute Lymphoblastic Leukemia': { cond: 'Acute Lymphoblastic Leukemia', any: '"T-ALL" OR "T-cell acute lymphoblastic" OR "T-cell ALL" OR "T lymphoblastic" OR "T-lymphoblastic" OR "T-lineage" OR "precursor T" OR "ETP-ALL" OR "early T-cell precursor"' },
+  'Philadelphia Chromosome Positive Acute Lymphoblastic Leukemia': { cond: 'Acute Lymphoblastic Leukemia', any: '"Philadelphia chromosome" OR "Philadelphia positive" OR "Philadelphia-positive" OR "Ph-positive" OR "Ph+" OR "BCR-ABL1" OR "BCR::ABL1" OR "BCR-ABL" OR "t(9;22)"' },
+  'FLT3 mutated Acute Myeloid Leukemia': { cond: 'Acute Myeloid Leukemia', any: 'FLT3' },
+  'NPM1 mutated Acute Myeloid Leukemia': { cond: 'Acute Myeloid Leukemia', any: 'NPM1 OR nucleophosmin' },
+  'Chronic Lymphocytic Leukemia 17p deletion': { cond: 'Chronic Lymphocytic Leukemia', any: '"del(17p)" OR "17p deletion" OR "deletion 17p" OR "17p13" OR TP53' },
+  'Chronic Myeloid Leukemia Blast Phase': { cond: 'Chronic Myeloid Leukemia', any: '"blast phase" OR "blast crisis" OR "blastic phase" OR "advanced phase" OR "accelerated phase"' },
+  'Chronic Myeloid Leukemia T315I': { cond: 'Chronic Myeloid Leukemia', any: 'T315I OR "resistant to" OR "resistance to" OR "TKI-resistant" OR "TKI resistant" OR intolerant OR intolerance' }
 };

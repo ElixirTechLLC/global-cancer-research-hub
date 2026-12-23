@@ -1,7 +1,7 @@
 name: Daily data snapshot
 on:
   schedule:
-    - cron: '20 5 * * *'   # 05:20 UTC every day
+    - cron: '20 5 * * *'   # requested for 05:20 UTC; GitHub often starts scheduled jobs some hours late
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,10 +14,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/snapshot.mjs
-      - name: Commit updated snapshot
+      # Exits non-zero, and publishes nothing, if a critical check fails (no trials returned, counts changed implausibly, empty outputs).
+      - name: Check hand-maintained data files
+        run: node scripts/check-data.mjs
+      - name: Build snapshot and run checks
+        run: node scripts/snapshot.mjs
+      - name: Validate output files
+        run: |
+          node -e "
+          const fs=require('fs');const m=JSON.parse(fs.readFileSync('data/snapshot/meta.json'));
+          for(const c of m.cancers){for(const k of ['feed','pipeline']){const d=JSON.parse(fs.readFileSync('data/snapshot/'+k+'/'+c+'.json'));if(d.date!==m.date)throw new Error(k+'/'+c+' is not from today');}}
+          console.log('output files valid for',m.date);"
+      - name: Publish snapshot
         run: |
           git config user.name "snapshot-bot"
           git config user.email "snapshot-bot@users.noreply.github.com"
           git add data/snapshot
           git diff --cached --quiet && echo "No changes" || (git commit -m "Daily data snapshot $(date -u +%F)" && git push)
+      # Non-critical problems (for example the FDA list being unreachable) are published as "last refreshed" notes on the site.
+      # Failing here makes GitHub email the repository owner so someone looks at it.
+      - name: Alert on warnings
+        run: |
+          node -e "
+          const m=JSON.parse(require('fs').readFileSync('data/snapshot/meta.json'));
+          if(m.warnings&&m.warnings.length){console.error(m.warnings.join('\n'));process.exit(1);}
+          console.log('no warnings');"
