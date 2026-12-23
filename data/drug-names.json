@@ -1,0 +1,2923 @@
+{
+ "note": "Hand-checked drug names for the \"drugs in open trials\" table: aliases merged into one drug, supportive-care drugs marked, and non-specific entries dropped. Checked 2026-12-23 against the NCI Drug Dictionary, openFDA, EMA data and ClinicalTrials.gov records.",
+ "drugs": [
+  {
+   "name": "Abatacept",
+   "aliases": [
+    "abatacept"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Orencia"
+   ],
+   "codes": [
+    "BMS-188667"
+   ],
+   "note": "GVHD prevention.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/abatacept"
+  },
+  {
+   "name": "Acalabrutinib",
+   "aliases": [
+    "acalabrutinib",
+    "acp-196"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Calquence"
+   ],
+   "codes": [
+    "ACP-196"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/acalabrutinib"
+  },
+  {
+   "name": "Acetaminophen (Paracetamol)",
+   "aliases": [
+    "acetaminophen"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Tylenol"
+   ],
+   "note": "Premedication.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/acetaminophen"
+  },
+  {
+   "name": "Aldesleukin (Interleukin-2)",
+   "aliases": [
+    "il-2",
+    "interleukin-2"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Proleukin"
+   ],
+   "codes": [
+    "IL-2"
+   ],
+   "note": "Mostly given to support NK-cell or T-cell therapies rather than as a stand-alone leukemia drug.",
+   "source": "https://clinicaltrials.gov/study/NCT06152809"
+  },
+  {
+   "name": "Alemtuzumab",
+   "aliases": [
+    "alemtuzumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Campath",
+    "Lemtrada"
+   ],
+   "codes": [
+    "Campath-1H"
+   ],
+   "note": "Anti-CD52 antibody used for T-PLL/CLL and for lymphodepletion or conditioning before cell therapy/transplant. Lemtrada is the multiple sclerosis brand.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/alemtuzumab"
+  },
+  {
+   "name": "Allopurinol",
+   "aliases": [
+    "allopurinol"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Zyloprim",
+    "Aloprim"
+   ],
+   "note": "Tumour lysis syndrome prevention.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/allopurinol"
+  },
+  {
+   "name": "Anti-Thymocyte Globulin",
+   "aliases": [
+    "anti-thymocyte globulin",
+    "atg",
+    "grafalon",
+    "thymoglobulin"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Thymoglobulin",
+    "Atgam",
+    "Grafalon"
+   ],
+   "codes": [
+    "ATG"
+   ],
+   "note": "GVHD prevention / transplant conditioning. Covers rabbit ATG (Thymoglobulin), anti-T-lymphocyte globulin (Grafalon) and horse ATG (Atgam). Grafalon per https://clinicaltrials.gov/study/NCT05457556.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/anti-thymocyte-globulin"
+  },
+  {
+   "name": "Arsenic Trioxide",
+   "aliases": [
+    "arsenic trioxide",
+    "ato"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Trisenox"
+   ],
+   "codes": [
+    "ATO"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/arsenic-trioxide"
+  },
+  {
+   "name": "Asciminib",
+   "aliases": [
+    "asciminib",
+    "asciminib single agent"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Scemblix"
+   ],
+   "codes": [
+    "ABL001"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/asciminib-hydrochloride"
+  },
+  {
+   "name": "Asparaginase",
+   "aliases": [
+    "asparaginase",
+    "l-asparaginase"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Elspar",
+    "Kidrolase",
+    "Spectrila"
+   ],
+   "note": "Native (usually E. coli-derived) L-asparaginase, product not specified.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/asparaginase"
+  },
+  {
+   "name": "Asparaginase Erwinia Chrysanthemi",
+   "aliases": [
+    "asparaginase erwinia chrysanthemi",
+    "erwinase",
+    "erwinia asparaginase"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Erwinaze",
+    "Erwinase",
+    "Rylaze",
+    "Enrylaze"
+   ],
+   "codes": [
+    "JZP-458"
+   ],
+   "note": "Covers native Erwinia asparaginase (Erwinaze/Erwinase) and the recombinant form (Rylaze/Enrylaze, JZP-458).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/recombinant-erwinia-asparaginase-jzp-458"
+  },
+  {
+   "name": "Atezolizumab",
+   "aliases": [
+    "atezolizumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tecentriq"
+   ],
+   "codes": [
+    "MPDL3280A",
+    "RG7446"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/atezolizumab"
+  },
+  {
+   "name": "Avapritinib",
+   "aliases": [
+    "avapritinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ayvakit",
+    "Ayvakyt"
+   ],
+   "codes": [
+    "BLU-285"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/avapritinib"
+  },
+  {
+   "name": "Axatilimab",
+   "aliases": [
+    "axatilimab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Niktimvo"
+   ],
+   "codes": [
+    "SNDX-6352"
+   ],
+   "note": "Approved for chronic GVHD, but the open leukemia trials test it against the disease itself (AML, CMML, advanced MPN), so it is classified as leukemia treatment here.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/axatilimab"
+  },
+  {
+   "name": "Azacitidine",
+   "aliases": [
+    "azacitadine",
+    "azacitidine",
+    "azacitidine days 1 - 5",
+    "cc-486"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vidaza",
+    "Onureg"
+   ],
+   "codes": [
+    "CC-486"
+   ],
+   "note": "Includes oral azacitidine (CC-486, Onureg), which is a separate formulation not interchangeable with injectable azacitidine.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/azacitidine"
+  },
+  {
+   "name": "Bendamustine",
+   "aliases": [
+    "bendamustine",
+    "bendamustine hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Treanda",
+    "Bendeka",
+    "Belrapzo",
+    "Vivimusta",
+    "Levact"
+   ],
+   "codes": [
+    "SDX-105"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bendamustine-hydrochloride"
+  },
+  {
+   "name": "Bexobrutideg",
+   "aliases": [
+    "nx-5948"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "NX-5948"
+   ],
+   "note": "BTK degrader (Nurix). Sponsor record titles it \"Bexobrutideg (NX-5948)\".",
+   "source": "https://clinicaltrials.gov/study/NCT07516093"
+  },
+  {
+   "name": "BG1805",
+   "aliases": [
+    "bg1805"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BG1805"
+   ],
+   "codeOnly": true,
+   "note": "Anti-CLL-1 CAR-T cell therapy for AML (Guangzhou Bio-gene).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/autologous-anti-cll-1-car-t-lymphocytes-bg1805"
+  },
+  {
+   "name": "Binimetinib",
+   "aliases": [
+    "binimetinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Mektovi"
+   ],
+   "codes": [
+    "MEK162",
+    "ARRY-162"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/binimetinib"
+  },
+  {
+   "name": "Birelentinib",
+   "aliases": [
+    "dzd8586"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "DZD8586"
+   ],
+   "note": "LYN/BTK inhibitor (Dizal). Sponsor records list birelentinib as the name of DZD8586.",
+   "source": "https://clinicaltrials.gov/study/NCT07139873"
+  },
+  {
+   "name": "BL-M11D1",
+   "aliases": [
+    "bl-m11d1"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BL-M11D1"
+   ],
+   "codeOnly": true,
+   "note": "Anti-CD33 antibody-drug conjugate (Sichuan Baili).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/anti-cd33-antibody-drug-conjugate-bl-m11d1"
+  },
+  {
+   "name": "Bleximenib",
+   "aliases": [
+    "bleximenib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "JNJ-75276617"
+   ],
+   "note": "Menin inhibitor (Janssen). Sponsor records list JNJ-75276617 as the other name of bleximenib.",
+   "source": "https://clinicaltrials.gov/study/NCT04811560"
+  },
+  {
+   "name": "Blinatumomab",
+   "aliases": [
+    "blinatumomab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Blincyto"
+   ],
+   "codes": [
+    "AMG 103",
+    "MT103"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/blinatumomab"
+  },
+  {
+   "name": "BN104",
+   "aliases": [
+    "bn104 monotherapy"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BN104"
+   ],
+   "codeOnly": true,
+   "note": "Oral menin inhibitor for acute leukemia (sponsor record: Servier); no generic name given in sponsor records.",
+   "source": "https://clinicaltrials.gov/study/NCT06052813"
+  },
+  {
+   "name": "Bortezomib",
+   "aliases": [
+    "bortezomib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Velcade"
+   ],
+   "codes": [
+    "PS-341"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bortezomib"
+  },
+  {
+   "name": "Bosutinib",
+   "aliases": [
+    "bosutinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Bosulif"
+   ],
+   "codes": [
+    "SKI-606"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bosutinib"
+  },
+  {
+   "name": "Brentuximab Vedotin",
+   "aliases": [
+    "brentuximab vedotin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Adcetris"
+   ],
+   "codes": [
+    "SGN-35"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brentuximab-vedotin"
+  },
+  {
+   "name": "Brexucabtagene Autoleucel",
+   "aliases": [
+    "tecartus"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tecartus"
+   ],
+   "codes": [
+    "KTE-X19"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brexucabtagene-autoleucel"
+  },
+  {
+   "name": "Busulfan",
+   "aliases": [
+    "busulfan"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Busulfex",
+    "Myleran"
+   ],
+   "note": "Mainly transplant conditioning.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/busulfan"
+  },
+  {
+   "name": "Calaspargase Pegol",
+   "aliases": [
+    "calaspargase pegol",
+    "calaspargase pegol-mknl"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Asparlas"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/calaspargase-pegol"
+  },
+  {
+   "name": "Camrelizumab",
+   "aliases": [
+    "camrelizumab"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "SHR-1210"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/camrelizumab"
+  },
+  {
+   "name": "Canakinumab",
+   "aliases": [
+    "canakinumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ilaris"
+   ],
+   "codes": [
+    "ACZ885"
+   ],
+   "note": "Anti-IL-1 beta antibody; studied in lower-risk MDS/CMML and clonal haematopoiesis. Not an established leukemia treatment.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/canakinumab"
+  },
+  {
+   "name": "Capivasertib",
+   "aliases": [
+    "capivasertib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Truqap"
+   ],
+   "codes": [
+    "AZD5363"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/capivasertib"
+  },
+  {
+   "name": "Carboplatin",
+   "aliases": [
+    "carboplatin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Paraplatin"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/carboplatin"
+  },
+  {
+   "name": "Carfilzomib",
+   "aliases": [
+    "carfilzomib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Kyprolis"
+   ],
+   "codes": [
+    "PR-171"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/carfilzomib"
+  },
+  {
+   "name": "Cedazuridine",
+   "aliases": [
+    "cedazuridine"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "E7727"
+   ],
+   "note": "Cytidine deaminase inhibitor that lets decitabine or azacitidine be taken by mouth; listed separately in a few trials. Not active against leukemia on its own.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cedazuridine"
+  },
+  {
+   "name": "Cemiplimab",
+   "aliases": [
+    "cemiplimab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Libtayo"
+   ],
+   "codes": [
+    "REGN2810"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cemiplimab"
+  },
+  {
+   "name": "Chlorambucil",
+   "aliases": [
+    "chlorambucil"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Leukeran"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/chlorambucil"
+  },
+  {
+   "name": "Ciprofloxacin",
+   "aliases": [
+    "ciprofloxacin"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Cipro"
+   ],
+   "note": "Antibiotic.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ciprofloxacin"
+  },
+  {
+   "name": "Cisplatin",
+   "aliases": [
+    "cisplatin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Platinol"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cisplatin"
+  },
+  {
+   "name": "Cladribine",
+   "aliases": [
+    "cladribine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Leustatin",
+    "Litak",
+    "Mavenclad"
+   ],
+   "codes": [
+    "2-CdA"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cladribine"
+  },
+  {
+   "name": "CLN-049",
+   "aliases": [
+    "cln-049"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "CLN-049"
+   ],
+   "codeOnly": true,
+   "note": "FLT3xCD3 bispecific antibody (Cullinan).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/anti-flt3-cd3-bispecific-antibody-cln-049"
+  },
+  {
+   "name": "Clofarabine",
+   "aliases": [
+    "clofarabine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Clolar",
+    "Evoltra"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/clofarabine"
+  },
+  {
+   "name": "Cobicistat",
+   "aliases": [
+    "cobicistat"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Tybost"
+   ],
+   "codes": [
+    "GS-9350"
+   ],
+   "note": "CYP3A inhibitor used as a pharmacokinetic booster (e.g. to raise venetoclax or revumenib levels); no anti-leukemia activity of its own.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cobicistat"
+  },
+  {
+   "name": "Cusatuzumab",
+   "aliases": [
+    "cusatuzumab"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ARGX-110",
+    "JNJ-74494550",
+    "OV-1001"
+   ],
+   "note": "Anti-CD70 antibody; code names per sponsor record https://clinicaltrials.gov/study/NCT04023526.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cusatuzumab"
+  },
+  {
+   "name": "Cyclophosphamide",
+   "aliases": [
+    "cyclophosphamid",
+    "cyclophosphamide",
+    "post-transplant cyclophosphamide"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Cytoxan",
+    "Endoxan",
+    "Neosar"
+   ],
+   "note": "Chemotherapy and transplant conditioning; post-transplant cyclophosphamide (PTCy) is given to prevent GVHD.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cyclophosphamide"
+  },
+  {
+   "name": "Cyclosporine",
+   "aliases": [
+    "cyclosporine"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Sandimmune",
+    "Neoral",
+    "Gengraf"
+   ],
+   "note": "GVHD prevention. INN: ciclosporin.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cyclosporine"
+  },
+  {
+   "name": "Cytarabine",
+   "aliases": [
+    "cytarabine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Cytosar-U"
+   ],
+   "codes": [
+    "Ara-C"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cytarabine"
+  },
+  {
+   "name": "Daratumumab",
+   "aliases": [
+    "daratumumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Darzalex",
+    "Darzalex Faspro"
+   ],
+   "codes": [
+    "JNJ-54767414"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/daratumumab"
+  },
+  {
+   "name": "Dasatinib",
+   "aliases": [
+    "dasatinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Sprycel",
+    "Phyrago"
+   ],
+   "codes": [
+    "BMS-354825"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dasatinib"
+  },
+  {
+   "name": "Daunorubicin",
+   "aliases": [
+    "daunorubicin",
+    "daunorubicin hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Cerubidine"
+   ],
+   "codes": [
+    "DNR"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/daunorubicin-hydrochloride"
+  },
+  {
+   "name": "Daunorubicin and Cytarabine Liposome (CPX-351)",
+   "aliases": [
+    "cpx-351",
+    "liposome-encapsulated daunorubicin-cytarabine",
+    "vyxeos"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vyxeos",
+    "Vyxeos Liposomal"
+   ],
+   "codes": [
+    "CPX-351"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/liposome-encapsulated-daunorubicin-cytarabine"
+  },
+  {
+   "name": "Decitabine",
+   "aliases": [
+    "decitabine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Dacogen"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/decitabine"
+  },
+  {
+   "name": "Decitabine and Cedazuridine",
+   "aliases": [
+    "astx727",
+    "decitabine and cedazuridine",
+    "decitabine cedazuridine",
+    "inqovi"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Inqovi",
+    "Inaqovi"
+   ],
+   "codes": [
+    "ASTX727"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/decitabine-and-cedazuridine"
+  },
+  {
+   "name": "Dendritic Cell/AML Fusion Vaccine",
+   "aliases": [
+    "dc aml fusion vaccine"
+   ],
+   "category": "leukemia",
+   "codeOnly": true,
+   "note": "Personalised vaccine made by fusing the patient's leukemia cells with dendritic cells (Beth Israel Deaconess). No product name.",
+   "source": "https://clinicaltrials.gov/study/NCT03679650"
+  },
+  {
+   "name": "Dexamethasone",
+   "aliases": [
+    "dexamethasone"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Decadron",
+    "Hemady"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dexamethasone"
+  },
+  {
+   "name": "Dexrazoxane",
+   "aliases": [
+    "dexrazoxane",
+    "dexrazoxane hydrochloride"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Zinecard",
+    "Totect",
+    "Cardioxane",
+    "Savene"
+   ],
+   "codes": [
+    "ICRF-187"
+   ],
+   "note": "Heart protection with anthracyclines.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dexrazoxane"
+  },
+  {
+   "name": "Diphenhydramine",
+   "aliases": [
+    "diphenhydramine"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Benadryl"
+   ],
+   "note": "Premedication.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/diphenhydramine"
+  },
+  {
+   "name": "Doxorubicin",
+   "aliases": [
+    "doxorubicin",
+    "doxorubicin hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Adriamycin"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/doxorubicin-hydrochloride"
+  },
+  {
+   "name": "Durvalumab",
+   "aliases": [
+    "durvalumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Imfinzi"
+   ],
+   "codes": [
+    "MEDI4736"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/durvalumab"
+  },
+  {
+   "name": "Duvelisib",
+   "aliases": [
+    "duvelisib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Copiktra"
+   ],
+   "codes": [
+    "IPI-145"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/duvelisib"
+  },
+  {
+   "name": "Eganelisib",
+   "aliases": [
+    "eganelisib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "IPI-549"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/eganelisib"
+  },
+  {
+   "name": "ELVN-001",
+   "aliases": [
+    "elvn-001"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ELVN-001"
+   ],
+   "codeOnly": true,
+   "note": "BCR-ABL inhibitor for CML (Enliven).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bcr-abl-inhibitor-elvn-001"
+  },
+  {
+   "name": "Emavusertib",
+   "aliases": [
+    "emavusertib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "CA-4948"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/emavusertib"
+  },
+  {
+   "name": "Enasidenib",
+   "aliases": [
+    "ag-221",
+    "enasidenib",
+    "enasidenib mesylate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Idhifa"
+   ],
+   "codes": [
+    "AG-221",
+    "CC-90007"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/enasidenib-mesylate"
+  },
+  {
+   "name": "Epcoritamab",
+   "aliases": [
+    "epcoritamab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Epkinly",
+    "Tepkinly"
+   ],
+   "codes": [
+    "GEN3013"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/epcoritamab"
+  },
+  {
+   "name": "Epirubicin",
+   "aliases": [
+    "epirubicin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ellence",
+    "Pharmorubicin"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/epirubicin-hydrochloride"
+  },
+  {
+   "name": "Epoetin Alfa",
+   "aliases": [
+    "epoetin alfa"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Epogen",
+    "Procrit",
+    "Retacrit",
+    "Eprex"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/epoetin-alfa"
+  },
+  {
+   "name": "Etoposide",
+   "aliases": [
+    "etoposide",
+    "etoposide phosphate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Toposar",
+    "VePesid",
+    "Etopophos"
+   ],
+   "codes": [
+    "VP-16"
+   ],
+   "note": "Includes the prodrug etoposide phosphate (Etopophos).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/etoposide"
+  },
+  {
+   "name": "Everolimus",
+   "aliases": [
+    "everolimus"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Afinitor",
+    "Zortress",
+    "Votubia",
+    "Certican"
+   ],
+   "codes": [
+    "RAD001"
+   ],
+   "note": "mTOR inhibitor; in the open leukemia trials it is mainly tested against the disease (relapsed ALL, AML). Also an immunosuppressant in transplant medicine.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/everolimus"
+  },
+  {
+   "name": "FHD-286",
+   "aliases": [
+    "fhd-286"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "FHD-286"
+   ],
+   "codeOnly": true,
+   "note": "BRG1/BRM inhibitor. Foghorn announced in December 2024 that it would stop developing it on its own (https://www.fiercebiotech.com/biotech/foghorn-gives-sole-wholly-owned-clinical-asset-over-phase-1-aml-failure) but an investigator-sponsored trial is still open, so it is not marked discontinued.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/camibirstat"
+  },
+  {
+   "name": "Filgrastim (G-CSF)",
+   "aliases": [
+    "filgrastim",
+    "g-csf",
+    "granulocyte colony-stimulating factor",
+    "recombinant granulocyte colony-stimulating factor"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Neupogen",
+    "Zarxio",
+    "Nivestym",
+    "Releuko",
+    "Nypozi",
+    "Granix"
+   ],
+   "codes": [
+    "G-CSF"
+   ],
+   "note": "Entries written only as \"G-CSF\" may be any G-CSF product (filgrastim, lenograstim, biosimilars). Usually supportive (white-cell recovery, stem-cell mobilisation) but also part of priming regimens such as FLAG and CAG.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/filgrastim"
+  },
+  {
+   "name": "Fludarabine",
+   "aliases": [
+    "fludarabine",
+    "fludarabine phosphate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Fludara"
+   ],
+   "note": "Chemotherapy; also used for transplant conditioning and lymphodepletion before cell therapy.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/fludarabine-phosphate"
+  },
+  {
+   "name": "Flumatinib",
+   "aliases": [
+    "flumatinib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "HH-GV-678"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/flumatinib-mesylate"
+  },
+  {
+   "name": "Gemcitabine",
+   "aliases": [
+    "gemcitabine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Gemzar",
+    "Infugem"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/gemcitabine-hydrochloride"
+  },
+  {
+   "name": "Gemtuzumab Ozogamicin",
+   "aliases": [
+    "gemtuzumab ozogamicin",
+    "mylotarg"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Mylotarg"
+   ],
+   "codes": [
+    "CMA-676"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/gemtuzumab-ozogamicin"
+  },
+  {
+   "name": "Gilteritinib",
+   "aliases": [
+    "gilteritinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Xospata"
+   ],
+   "codes": [
+    "ASP2215"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/gilteritinib"
+  },
+  {
+   "name": "GLB-001",
+   "aliases": [
+    "glb-001"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "GLB-001"
+   ],
+   "codeOnly": true,
+   "note": "CK1-alpha degrader (GluBio).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ck1-alpha-degrader-glb-001"
+  },
+  {
+   "name": "GT719",
+   "aliases": [
+    "gt719"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "GT719"
+   ],
+   "codeOnly": true,
+   "note": "CD19-targeted off-the-shelf (\"universal\") cell therapy injection (Grit Biotechnology).",
+   "source": "https://clinicaltrials.gov/study/NCT06948981"
+  },
+  {
+   "name": "Homoharringtonine (Omacetaxine Mepesuccinate)",
+   "aliases": [
+    "homoharringtonine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Synribo"
+   ],
+   "codes": [
+    "HHT",
+    "CGX-635"
+   ],
+   "note": "Homoharringtonine is the name used in Chinese trials; the INN is omacetaxine mepesuccinate.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/omacetaxine-mepesuccinate"
+  },
+  {
+   "name": "Hydrocortisone",
+   "aliases": [
+    "hydrocortisone",
+    "hydrocortisone sodium succinate",
+    "therapeutic hydrocortisone"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Solu-Cortef",
+    "Cortef"
+   ],
+   "note": "In leukemia trials mostly a component of intrathecal triple therapy (with methotrexate and cytarabine); also used as premedication.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/therapeutic-hydrocortisone"
+  },
+  {
+   "name": "Hydroxyurea",
+   "aliases": [
+    "hydroxyurea"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Hydrea",
+    "Droxia",
+    "Siklos"
+   ],
+   "note": "INN: hydroxycarbamide.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/hydroxyurea"
+  },
+  {
+   "name": "Hyperbaric Oxygen",
+   "aliases": [
+    "hyperbaric oxygen"
+   ],
+   "category": "supportive",
+   "note": "Non-drug procedure studied to improve engraftment after transplant.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/hyperbaric-oxygen"
+  },
+  {
+   "name": "Iadademstat",
+   "aliases": [
+    "iadademstat"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ORY-1001"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/iadademstat"
+  },
+  {
+   "name": "Ibrutinib",
+   "aliases": [
+    "ibrutinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Imbruvica"
+   ],
+   "codes": [
+    "PCI-32765"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ibrutinib"
+  },
+  {
+   "name": "Idarubicin",
+   "aliases": [
+    "idarubicin",
+    "idarubicin hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Idamycin PFS",
+    "Zavedos"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/idarubicin-hydrochloride"
+  },
+  {
+   "name": "Idelalisib",
+   "aliases": [
+    "idelalisib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Zydelig"
+   ],
+   "codes": [
+    "GS-1101",
+    "CAL-101"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/idelalisib"
+  },
+  {
+   "name": "Ifosfamide",
+   "aliases": [
+    "ifosfamide"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ifex"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ifosfamide"
+  },
+  {
+   "name": "Imatinib",
+   "aliases": [
+    "imatinib",
+    "imatinib mesylate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Gleevec",
+    "Glivec",
+    "Imkeldi"
+   ],
+   "codes": [
+    "STI571"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/imatinib-mesylate"
+  },
+  {
+   "name": "Imetelstat",
+   "aliases": [
+    "imetelstat"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Rytelo"
+   ],
+   "codes": [
+    "GRN163L"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/imetelstat-sodium"
+  },
+  {
+   "name": "Immune Globulin (IVIG)",
+   "aliases": [
+    "immune globulin",
+    "immunoglobulin"
+   ],
+   "category": "supportive",
+   "note": "Many brands.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/therapeutic-immune-globulin"
+  },
+  {
+   "name": "Inaticabtagene Autoleucel",
+   "aliases": [
+    "single of cnct19"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "CNCT19"
+   ],
+   "note": "CD19 CAR-T (Juventas, China). Trial records title it \"Inaticabtagene Autoleucel (Inati-cel; CNCT19)\".",
+   "source": "https://clinicaltrials.gov/study/NCT06718244"
+  },
+  {
+   "name": "Inotuzumab Ozogamicin",
+   "aliases": [
+    "inotuzumab ozogamicin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Besponsa"
+   ],
+   "codes": [
+    "CMC-544"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/inotuzumab-ozogamicin"
+  },
+  {
+   "name": "Interferon Alfa",
+   "aliases": [
+    "ifn-"
+   ],
+   "category": "leukemia",
+   "note": "Interferon-alpha, product not specified (trial records say \"IFN-α\").",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/recombinant-interferon-alfa"
+  },
+  {
+   "name": "Ipilimumab",
+   "aliases": [
+    "ipilimumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Yervoy"
+   ],
+   "codes": [
+    "MDX-010",
+    "BMS-734016"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ipilimumab"
+  },
+  {
+   "name": "Isatuximab",
+   "aliases": [
+    "isatuximab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Sarclisa"
+   ],
+   "codes": [
+    "SAR650984"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/isatuximab"
+  },
+  {
+   "name": "Itacitinib",
+   "aliases": [
+    "itacitinib"
+   ],
+   "category": "supportive",
+   "codes": [
+    "INCB039110"
+   ],
+   "note": "JAK1 inhibitor; in the open leukemia trials it is used to prevent GVHD after transplant.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/itacitinib-adipate"
+  },
+  {
+   "name": "Ivosidenib",
+   "aliases": [
+    "ag-120",
+    "ivosidenib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tibsovo"
+   ],
+   "codes": [
+    "AG-120"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ivosidenib"
+  },
+  {
+   "name": "Ixazomib",
+   "aliases": [
+    "ixazomib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ninlaro"
+   ],
+   "codes": [
+    "MLN9708"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ixazomib-citrate"
+  },
+  {
+   "name": "JY231",
+   "aliases": [
+    "jy231"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "JY231"
+   ],
+   "codeOnly": true,
+   "note": "In vivo CAR-T injection for B-cell cancers (Shenzhen Genocury); one record lists \"in vivo CAR-T\" as its other name.",
+   "source": "https://clinicaltrials.gov/study/NCT07065279"
+  },
+  {
+   "name": "Lenalidomide",
+   "aliases": [
+    "lenalidomide"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Revlimid"
+   ],
+   "codes": [
+    "CC-5013"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lenalidomide"
+  },
+  {
+   "name": "Letermovir",
+   "aliases": [
+    "letermovir"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Prevymis"
+   ],
+   "codes": [
+    "MK-8228",
+    "AIC246"
+   ],
+   "note": "CMV prevention.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/letermovir"
+  },
+  {
+   "name": "Leucovorin",
+   "aliases": [
+    "leucovorin",
+    "leucovorin calcium"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Wellcovorin"
+   ],
+   "note": "Methotrexate rescue. INN: calcium folinate.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/leucovorin-calcium"
+  },
+  {
+   "name": "Levetiracetam",
+   "aliases": [
+    "levetiracetam"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Keppra"
+   ],
+   "note": "Seizure prevention (e.g. with busulfan).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/levetiracetam"
+  },
+  {
+   "name": "Levoleucovorin",
+   "aliases": [
+    "levoleucovorin"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Fusilev",
+    "Khapzory"
+   ],
+   "note": "Methotrexate rescue.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/levoleucovorin-calcium"
+  },
+  {
+   "name": "Lisaftoclax",
+   "aliases": [
+    "apg-2575",
+    "lisaftoclax"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "APG-2575"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lisaftoclax"
+  },
+  {
+   "name": "Lisocabtagene Maraleucel",
+   "aliases": [
+    "lisocabtagene maraleucel"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Breyanzi"
+   ],
+   "codes": [
+    "JCAR017"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lisocabtagene-maraleucel"
+  },
+  {
+   "name": "Lomonitinib",
+   "aliases": [
+    "ze46-0134"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ZE46-0134"
+   ],
+   "note": "FLT3 inhibitor (Lomond Therapeutics).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lomonitinib"
+  },
+  {
+   "name": "LP-118",
+   "aliases": [
+    "lp-118"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "LP-118"
+   ],
+   "codeOnly": true,
+   "note": "BCL-2/BCL-XL inhibitor (Newave).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bcl-2-bcl-xl-inhibitor-lp-118"
+  },
+  {
+   "name": "Luspatercept",
+   "aliases": [
+    "luspatercept"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Reblozyl"
+   ],
+   "codes": [
+    "ACE-536"
+   ],
+   "note": "Treats anaemia (MDS, post-chemotherapy or post-transplant); not anti-leukemia treatment.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/luspatercept"
+  },
+  {
+   "name": "LV009",
+   "aliases": [
+    "lv009"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "LV009"
+   ],
+   "codeOnly": true,
+   "note": "Lentiviral vector injection that generates anti-CD19/anti-BCMA CAR-T cells inside the body (in vivo CAR-T; PersonGen).",
+   "source": "https://clinicaltrials.gov/study/NCT07873476"
+  },
+  {
+   "name": "MB-CART19.1",
+   "aliases": [
+    "mb-cart19 1"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "MB-CART19.1"
+   ],
+   "codeOnly": true,
+   "note": "CD19 CAR-T cell therapy (Miltenyi Biomedicine).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/autologous-cd19-car-expressing-cd4-cd8-t-cells-mb-cart191"
+  },
+  {
+   "name": "Melphalan",
+   "aliases": [
+    "melphalan"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Alkeran",
+    "Evomela",
+    "Phelinun"
+   ],
+   "note": "Mainly transplant conditioning.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/melphalan"
+  },
+  {
+   "name": "Mercaptopurine",
+   "aliases": [
+    "6-mercaptopurine",
+    "mercaptopurine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Purinethol",
+    "Purixan",
+    "Xaluprine"
+   ],
+   "codes": [
+    "6-MP"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mercaptopurine"
+  },
+  {
+   "name": "Mesna",
+   "aliases": [
+    "mesna"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Mesnex",
+    "Uromitexan"
+   ],
+   "note": "Bladder protection with cyclophosphamide/ifosfamide.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mesna"
+  },
+  {
+   "name": "Mesutoclax",
+   "aliases": [
+    "icp-248"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ICP-248"
+   ],
+   "note": "BCL-2 inhibitor (InnoCare). Sponsor record names it \"Mesutoclax (ICP-248)\".",
+   "source": "https://clinicaltrials.gov/study/NCT07925190"
+  },
+  {
+   "name": "Metformin",
+   "aliases": [
+    "metformin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Glucophage"
+   ],
+   "note": "Diabetes drug being tested as an add-on to leukemia treatment (repurposing); not an established leukemia drug.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/metformin-hydrochloride"
+  },
+  {
+   "name": "Methotrexate",
+   "aliases": [
+    "methotrexate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Trexall",
+    "Otrexup",
+    "Xatmep",
+    "Jylamvo"
+   ],
+   "codes": [
+    "MTX"
+   ],
+   "note": "Anti-leukemia chemotherapy (systemic and intrathecal); also used at low dose for GVHD prevention after transplant.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/methotrexate"
+  },
+  {
+   "name": "Methylprednisolone",
+   "aliases": [
+    "methylprednisolone"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Medrol",
+    "Solu-Medrol"
+   ],
+   "note": "Steroid used in leukemia regimens; also used to treat GVHD and infusion reactions.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/methylprednisolone-acetate"
+  },
+  {
+   "name": "Mezigdomide",
+   "aliases": [
+    "mezigdomide"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "CC-92480",
+    "BMS-986348"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mezigdomide"
+  },
+  {
+   "name": "Midostaurin",
+   "aliases": [
+    "midostaurin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Rydapt"
+   ],
+   "codes": [
+    "PKC412"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/midostaurin"
+  },
+  {
+   "name": "Mitoxantrone",
+   "aliases": [
+    "mitoxantrone",
+    "mitoxantrone hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Novantrone"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mitoxantrone-hydrochloride"
+  },
+  {
+   "name": "Mitoxantrone Liposome",
+   "aliases": [
+    "liposomal mitoxantrone",
+    "liposome mitoxantrone",
+    "mitoxantrone hydrochloride liposome"
+   ],
+   "category": "leukemia",
+   "note": "Liposomal formulation of mitoxantrone, kept separate from conventional mitoxantrone.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/liposomal-mitoxantrone-hydrochloride"
+  },
+  {
+   "name": "MK-1045",
+   "aliases": [
+    "mk-1045"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "MK-1045",
+    "CN201"
+   ],
+   "codeOnly": true,
+   "note": "CD19xCD3 bispecific antibody (Merck; formerly CN201 from Curon).",
+   "source": "https://clinicaltrials.gov/study/NCT05579132"
+  },
+  {
+   "name": "Mogamulizumab",
+   "aliases": [
+    "mogamulizumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Poteligeo"
+   ],
+   "codes": [
+    "KW-0761"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mogamulizumab"
+  },
+  {
+   "name": "Momelotinib",
+   "aliases": [
+    "momelotinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ojjaara",
+    "Omjjara"
+   ],
+   "codes": [
+    "CYT387",
+    "GS-0387"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/momelotinib-dihydrochloride-monohydrate"
+  },
+  {
+   "name": "Mosunetuzumab",
+   "aliases": [
+    "mosunetuzumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Lunsumio"
+   ],
+   "codes": [
+    "RG7828",
+    "BTCT4465A"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mosunetuzumab"
+  },
+  {
+   "name": "Multi-peptide CMV-Modified Vaccinia Ankara Vaccine (Triplex)",
+   "aliases": [
+    "multi-peptide cmv-modified vaccinia ankara vaccine"
+   ],
+   "category": "supportive",
+   "note": "CMV vaccine for transplant recipients.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/multi-peptide-cmv-modified-vaccinia-ankara-vaccine"
+  },
+  {
+   "name": "Mycophenolate",
+   "aliases": [
+    "mycophenolate mofetil",
+    "mycophenolate sodium"
+   ],
+   "category": "supportive",
+   "brands": [
+    "CellCept",
+    "Myfortic"
+   ],
+   "note": "GVHD prevention. Covers mycophenolate mofetil (CellCept) and mycophenolate sodium (Myfortic).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mycophenolate-mofetil"
+  },
+  {
+   "name": "Navitoclax",
+   "aliases": [
+    "navitoclax"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "ABT-263"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/navitoclax"
+  },
+  {
+   "name": "Navtemadlin",
+   "aliases": [
+    "navtemadlin"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "KRT-232",
+    "AMG 232"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/navtemadlin"
+  },
+  {
+   "name": "Nebratamig",
+   "aliases": [
+    "gnc-035"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "GNC-035"
+   ],
+   "note": "Tetra-specific antibody (Sichuan Baili).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nebratamig"
+  },
+  {
+   "name": "Nelarabine",
+   "aliases": [
+    "nelarabine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Arranon",
+    "Atriance"
+   ],
+   "codes": [
+    "506U78"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nelarabine"
+  },
+  {
+   "name": "Nemtabrutinib",
+   "aliases": [
+    "nemtabrutinib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "MK-1026",
+    "ARQ 531"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nemtabrutinib"
+  },
+  {
+   "name": "Nilotinib",
+   "aliases": [
+    "nilotinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tasigna",
+    "Danziten"
+   ],
+   "codes": [
+    "AMN107"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nilotinib-hydrochloride-monohydrate"
+  },
+  {
+   "name": "Nivolumab",
+   "aliases": [
+    "nivolumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Opdivo"
+   ],
+   "codes": [
+    "BMS-936558",
+    "MDX-1106",
+    "ONO-4538"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nivolumab"
+  },
+  {
+   "name": "Obecabtagene Autoleucel",
+   "aliases": [
+    "auto1",
+    "obecabtagene autoleucel"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Aucatzyl"
+   ],
+   "codes": [
+    "AUTO1"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/obecabtagene-autoleucel"
+  },
+  {
+   "name": "Obinutuzumab",
+   "aliases": [
+    "obinutuzumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Gazyva",
+    "Gazyvaro"
+   ],
+   "codes": [
+    "GA101",
+    "RO5072759"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/obinutuzumab"
+  },
+  {
+   "name": "Ofatumumab",
+   "aliases": [
+    "ofatumumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Arzerra",
+    "Kesimpta"
+   ],
+   "codes": [
+    "HuMax-CD20"
+   ],
+   "note": "Arzerra is the leukemia (CLL) brand; Kesimpta is the multiple sclerosis brand.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ofatumumab"
+  },
+  {
+   "name": "Olutasidenib",
+   "aliases": [
+    "olutasidenib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Rezlidhia"
+   ],
+   "codes": [
+    "FT-2102"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/olutasidenib"
+  },
+  {
+   "name": "Olverembatinib",
+   "aliases": [
+    "olverembatinib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "HQP1351",
+    "GZD824"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/olverembatinib"
+  },
+  {
+   "name": "Orca-T",
+   "aliases": [
+    "orca-t"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "TRGFT-201"
+   ],
+   "note": "Engineered donor cell product (regulatory T cells plus stem cells) used in place of a standard transplant graft (Orca Bio). No INN yet.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/partially-engineered-t-regulatory-cell-donor-graft-trgft-201"
+  },
+  {
+   "name": "Paclitaxel",
+   "aliases": [
+    "paclitaxel"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Taxol"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/paclitaxel"
+  },
+  {
+   "name": "Pacritinib",
+   "aliases": [
+    "pacritinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vonjo"
+   ],
+   "codes": [
+    "SB1518"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pacritinib-citrate"
+  },
+  {
+   "name": "Palbociclib",
+   "aliases": [
+    "palbociclib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Ibrance"
+   ],
+   "codes": [
+    "PD-0332991"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/palbociclib"
+  },
+  {
+   "name": "Palifermin",
+   "aliases": [
+    "palifermin"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Kepivance"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/palifermin"
+  },
+  {
+   "name": "Pegaspargase",
+   "aliases": [
+    "oncaspar",
+    "peg asparaginase",
+    "pegaspargase"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Oncaspar"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pegaspargase"
+  },
+  {
+   "name": "Pegfilgrastim",
+   "aliases": [
+    "pegfilgrastim"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Neulasta",
+    "Fulphila",
+    "Udenyca",
+    "Ziextenzo",
+    "Nyvepria"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pegfilgrastim"
+  },
+  {
+   "name": "Pembrolizumab",
+   "aliases": [
+    "pembrolizumab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Keytruda"
+   ],
+   "codes": [
+    "MK-3475"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pembrolizumab"
+  },
+  {
+   "name": "Pevonedistat",
+   "aliases": [
+    "pevonedistat"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "TAK-924",
+    "MLN4924"
+   ],
+   "discontinued": true,
+   "discontinuedSource": "https://cdn.clinicaltrials.gov/large-docs/95/NCT04266795/Prot_000.pdf",
+   "note": "Takeda stopped development after the phase 3 PANTHER trial missed its endpoint: its protocol amendment for study Pevonedistat-2002 (NCT04266795) states \"Takeda will not pursue further development of pevonedistat in any indication\". A few academic trials remain open.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pevonedistat"
+  },
+  {
+   "name": "Pirtobrutinib",
+   "aliases": [
+    "pirtobrutinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Jaypirca"
+   ],
+   "codes": [
+    "LOXO-305"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pirtobrutinib"
+  },
+  {
+   "name": "Pivekimab Sunirine",
+   "aliases": [
+    "pivekimab sunirine"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "IMGN632"
+   ],
+   "note": "CD123-targeting antibody-drug conjugate (AbbVie, formerly ImmunoGen).",
+   "source": "https://clinicaltrials.gov/study/NCT06034470"
+  },
+  {
+   "name": "Plerixafor",
+   "aliases": [
+    "plerixafor"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Mozobil"
+   ],
+   "codes": [
+    "AMD3100"
+   ],
+   "note": "Stem-cell mobilising agent; occasionally studied to sensitise leukemia cells to chemotherapy.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/plerixafor"
+  },
+  {
+   "name": "Pneumococcal 20-valent Conjugate Vaccine",
+   "aliases": [
+    "pneumococcal 20-valent conjugate vaccine"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Prevnar 20",
+    "Prevenar 20"
+   ],
+   "codes": [
+    "PCV20"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pneumococcal-20-valent-conjugate-vaccine"
+  },
+  {
+   "name": "Pneumococcal Polyvalent Vaccine (PPSV23)",
+   "aliases": [
+    "pneumococcal polyvalent vaccine"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Pneumovax 23"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pneumococcal-polyvalent-vaccine"
+  },
+  {
+   "name": "Polatuzumab Vedotin",
+   "aliases": [
+    "polatuzumab vedotin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Polivy"
+   ],
+   "codes": [
+    "DCDS4501A",
+    "RG7596"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/polatuzumab-vedotin"
+  },
+  {
+   "name": "Pomalidomide",
+   "aliases": [
+    "pomalidomide"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Pomalyst",
+    "Imnovid"
+   ],
+   "codes": [
+    "CC-4047"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pomalidomide"
+  },
+  {
+   "name": "Ponatinib",
+   "aliases": [
+    "ponatinib",
+    "ponatinib hydrochloride"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Iclusig"
+   ],
+   "codes": [
+    "AP24534"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ponatinib-hydrochloride"
+  },
+  {
+   "name": "Posaconazole",
+   "aliases": [
+    "posaconazole"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Noxafil"
+   ],
+   "codes": [
+    "SCH 56592"
+   ],
+   "note": "Antifungal.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/posaconazole"
+  },
+  {
+   "name": "Prednisolone",
+   "aliases": [
+    "prednisolone"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Orapred"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/prednisolone"
+  },
+  {
+   "name": "Prednisone",
+   "aliases": [
+    "prednisone"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Deltasone",
+    "Rayos"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/prednisone"
+  },
+  {
+   "name": "Quizartinib",
+   "aliases": [
+    "quizartinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vanflyta"
+   ],
+   "codes": [
+    "AC220"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/quizartinib-dihydrochloride"
+  },
+  {
+   "name": "Revumenib",
+   "aliases": [
+    "revumenib",
+    "sndx-5613"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Revuforj"
+   ],
+   "codes": [
+    "SNDX-5613"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/revumenib-citrate"
+  },
+  {
+   "name": "Rimiducid",
+   "aliases": [
+    "rimiducid"
+   ],
+   "category": "supportive",
+   "codes": [
+    "AP1903"
+   ],
+   "note": "Activates the safety switch in rivogenlecleucel (BPX-501) cells to treat GVHD; not anti-leukemia treatment.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rimiducid"
+  },
+  {
+   "name": "Rituximab",
+   "aliases": [
+    "rituximab",
+    "ruxience"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Rituxan",
+    "MabThera",
+    "Truxima",
+    "Ruxience",
+    "Riabni"
+   ],
+   "codes": [
+    "IDEC-C2B8"
+   ],
+   "note": "Includes biosimilars (e.g. Ruxience, rituximab-pvvr).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rituximab"
+  },
+  {
+   "name": "Rivogenlecleucel",
+   "aliases": [
+    "bpx-501 t cells"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BPX-501"
+   ],
+   "note": "Donor T cells carrying a safety switch, given after haploidentical transplant (Bellicum). The listed trials are all \"active, not recruiting\" and were last updated in 2022.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rivogenlecleucel"
+  },
+  {
+   "name": "Rocbrutinib",
+   "aliases": [
+    "lp-168"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "LP-168",
+    "NWP-775"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rocbrutinib"
+  },
+  {
+   "name": "Roginolisib",
+   "aliases": [
+    "roginolisib"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "IOA-244"
+   ],
+   "source": "https://clinicaltrials.gov/study/NCT06644183"
+  },
+  {
+   "name": "Romiplostim",
+   "aliases": [
+    "romiplostim n01"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Nplate"
+   ],
+   "codes": [
+    "AMG 531"
+   ],
+   "note": "Platelet growth factor. \"Romiplostim N01\" in Chinese trials is a locally developed romiplostim product, grouped here under romiplostim.",
+   "source": "https://clinicaltrials.gov/study/NCT06898983"
+  },
+  {
+   "name": "Ropeginterferon Alfa-2b",
+   "aliases": [
+    "ropeginterferon alfa-2b"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Besremi"
+   ],
+   "codes": [
+    "AOP2014",
+    "P1101"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ropeginterferon-alfa-2b"
+  },
+  {
+   "name": "Ruxolitinib",
+   "aliases": [
+    "ruxolitinib",
+    "ruxolitinib phosphate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Jakafi",
+    "Jakavi"
+   ],
+   "codes": [
+    "INCB18424",
+    "INC424"
+   ],
+   "note": "Dual role. Of 43 open leukemia-related trials listing ruxolitinib on ClinicalTrials.gov (checked 23 Dec 2026), about 24 test it against the disease (Ph-like ALL, CMML, T-cell leukemias, CML combinations) and about 19 use it to prevent or treat GVHD around transplant. Classified by the larger role; consider flagging it as \"also supportive\".",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ruxolitinib-phosphate"
+  },
+  {
+   "name": "RVU120",
+   "aliases": [
+    "rvu120"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "RVU120",
+    "SEL120"
+   ],
+   "codeOnly": true,
+   "note": "CDK8/19 inhibitor (Ryvu). Third-party sites call it romaciclib, but that name could not be confirmed in NCI or ClinicalTrials.gov records.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cdk8-19-inhibitor-rvu120"
+  },
+  {
+   "name": "Sargramostim (GM-CSF)",
+   "aliases": [
+    "gm-csf"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Leukine"
+   ],
+   "codes": [
+    "GM-CSF"
+   ],
+   "note": "In the open leukemia trials GM-CSF is given as an immune adjuvant with vaccines/cell therapies or for count recovery.",
+   "source": "https://clinicaltrials.gov/study/NCT04229979"
+  },
+  {
+   "name": "Selinexor",
+   "aliases": [
+    "selinexor"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Xpovio",
+    "Nexpovio"
+   ],
+   "codes": [
+    "KPT-330"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/selinexor"
+  },
+  {
+   "name": "Siltuximab",
+   "aliases": [
+    "siltuximab"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Sylvant"
+   ],
+   "codes": [
+    "CNTO 328"
+   ],
+   "note": "In the open leukemia trials it is used to manage cytokine release syndrome.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/siltuximab"
+  },
+  {
+   "name": "Sirolimus",
+   "aliases": [
+    "sirolimus"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Rapamune"
+   ],
+   "note": "GVHD prevention/treatment in most trials (16 of 21 checked).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sirolimus"
+  },
+  {
+   "name": "Sonrotoclax",
+   "aliases": [
+    "bgb-11417",
+    "sonrotoclax"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BGB-11417"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sonrotoclax"
+  },
+  {
+   "name": "Sorafenib",
+   "aliases": [
+    "sorafenib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Nexavar"
+   ],
+   "codes": [
+    "BAY 43-9006"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sorafenib-tosylate"
+  },
+  {
+   "name": "Surovatamig",
+   "aliases": [
+    "surovatamig"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "AZD0486",
+    "TNB-486"
+   ],
+   "note": "CD19xCD3 bispecific antibody (AstraZeneca).",
+   "source": "https://clinicaltrials.gov/study/NCT06564038"
+  },
+  {
+   "name": "Tacabrutideg",
+   "aliases": [
+    "bgb-16673",
+    "tacabrutideg"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "BGB-16673"
+   ],
+   "note": "BTK degrader (BeOne/BeiGene). Sponsor records title it \"Tacabrutideg (BGB-16673)\"; some records also list the earlier name catadegbrutinib.",
+   "source": "https://clinicaltrials.gov/study/NCT06846671"
+  },
+  {
+   "name": "Tacrolimus",
+   "aliases": [
+    "tacrolimus"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Prograf",
+    "Envarsus XR",
+    "Astagraf XL"
+   ],
+   "codes": [
+    "FK506"
+   ],
+   "note": "GVHD prevention.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tacrolimus"
+  },
+  {
+   "name": "Tafasitamab",
+   "aliases": [
+    "tafasitamab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Monjuvi",
+    "Minjuvi"
+   ],
+   "codes": [
+    "MOR208",
+    "XmAb5574"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tafasitamab"
+  },
+  {
+   "name": "Tagraxofusp",
+   "aliases": [
+    "tagraxofusp",
+    "tagraxofusp-erzs"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Elzonris"
+   ],
+   "codes": [
+    "SL-401"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tagraxofusp-erzs"
+  },
+  {
+   "name": "Talazoparib",
+   "aliases": [
+    "talazoparib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Talzenna"
+   ],
+   "codes": [
+    "BMN 673"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/talazoparib-tosylate"
+  },
+  {
+   "name": "Teclistamab",
+   "aliases": [
+    "teclistamab"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tecvayli"
+   ],
+   "codes": [
+    "JNJ-64007957"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/teclistamab"
+  },
+  {
+   "name": "TGRX-678",
+   "aliases": [
+    "tgrx-678"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "TGRX-678"
+   ],
+   "codeOnly": true,
+   "note": "Allosteric BCR-ABL inhibitor for CML (Shenzhen TargetRx).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bcr-abl-inhibitor-tgrx-678"
+  },
+  {
+   "name": "Thioguanine",
+   "aliases": [
+    "thioguanine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tabloid",
+    "Lanvis"
+   ],
+   "codes": [
+    "6-TG"
+   ],
+   "note": "INN: tioguanine.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/thioguanine"
+  },
+  {
+   "name": "Thiotepa",
+   "aliases": [
+    "thiotepa"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Tepadina",
+    "Tepylute"
+   ],
+   "note": "Mainly transplant conditioning.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/thiotepa"
+  },
+  {
+   "name": "Tisagenlecleucel",
+   "aliases": [
+    "ctl019",
+    "tisagenlecleucel"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Kymriah"
+   ],
+   "codes": [
+    "CTL019"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tisagenlecleucel"
+  },
+  {
+   "name": "Tocilizumab",
+   "aliases": [
+    "tocilizumab"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Actemra",
+    "RoActemra"
+   ],
+   "note": "Treats cytokine release syndrome after CAR-T or bispecific antibodies.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tocilizumab"
+  },
+  {
+   "name": "Topotecan",
+   "aliases": [
+    "topotecan"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Hycamtin"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/topotecan-hydrochloride"
+  },
+  {
+   "name": "Trametinib",
+   "aliases": [
+    "trametinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Mekinist"
+   ],
+   "codes": [
+    "GSK1120212"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trametinib-dimethyl-sulfoxide"
+  },
+  {
+   "name": "Treosulfan",
+   "aliases": [
+    "treosulfan"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Grafapex",
+    "Trecondi"
+   ],
+   "note": "Transplant conditioning.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/treosulfan"
+  },
+  {
+   "name": "Tretinoin",
+   "aliases": [
+    "all-trans retinoic acid",
+    "tretinoin"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vesanoid"
+   ],
+   "codes": [
+    "ATRA"
+   ],
+   "note": "All-trans retinoic acid (ATRA).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tretinoin"
+  },
+  {
+   "name": "Trimethoprim-Sulfamethoxazole",
+   "aliases": [
+    "trimethoprim sulfamethoxazole"
+   ],
+   "category": "supportive",
+   "brands": [
+    "Bactrim",
+    "Septra"
+   ],
+   "note": "Antibiotic (Pneumocystis prevention). Also called co-trimoxazole.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trimethoprim-sulfamethoxazole"
+  },
+  {
+   "name": "Tucidinostat (Chidamide)",
+   "aliases": [
+    "chidamide"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Epidaza"
+   ],
+   "codes": [
+    "HBI-8000",
+    "CS055"
+   ],
+   "note": "Chidamide is the name used in China; the INN is tucidinostat.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tucidinostat"
+  },
+  {
+   "name": "Uproleselan",
+   "aliases": [
+    "uproleselan"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "GMI-1271"
+   ],
+   "note": "E-selectin antagonist; remaining open trials are NCI-sponsored.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/uproleselan"
+  },
+  {
+   "name": "Vemurafenib",
+   "aliases": [
+    "vemurafenib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Zelboraf"
+   ],
+   "codes": [
+    "PLX4032"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vemurafenib"
+  },
+  {
+   "name": "Venetoclax",
+   "aliases": [
+    "venetoclax"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Venclexta",
+    "Venclyxto"
+   ],
+   "codes": [
+    "ABT-199",
+    "GDC-0199"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/venetoclax"
+  },
+  {
+   "name": "Vincristine",
+   "aliases": [
+    "vincristine",
+    "vincristine sulfate"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Vincasar PFS",
+    "Oncovin"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vincristine-sulfate"
+  },
+  {
+   "name": "Vindesine",
+   "aliases": [
+    "vindesine"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Eldisine"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vindesine-sulfate"
+  },
+  {
+   "name": "Vorinostat",
+   "aliases": [
+    "vorinostat"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Zolinza"
+   ],
+   "codes": [
+    "SAHA",
+    "MK-0683"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vorinostat"
+  },
+  {
+   "name": "VSV-hIFNbeta-NIS (oncolytic virus)",
+   "aliases": [
+    "recombinant vesicular stomatitis virus-expressing human interferon beta and sodium-iodide symporter"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "VSV-hIFNbeta-NIS"
+   ],
+   "note": "Oncolytic vesicular stomatitis virus engineered to express interferon beta and the sodium-iodide symporter.",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/788964"
+  },
+  {
+   "name": "XY0206",
+   "aliases": [
+    "xy0206"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "XY0206"
+   ],
+   "codeOnly": true,
+   "note": "FLT3 inhibitor (Shijiazhuang Yiling).",
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/flt3-inhibitor-xy0206"
+  },
+  {
+   "name": "Zanubrutinib",
+   "aliases": [
+    "zanubrutinib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Brukinsa"
+   ],
+   "codes": [
+    "BGB-3111"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/zanubrutinib"
+  },
+  {
+   "name": "Ziftomenib",
+   "aliases": [
+    "ziftomenib"
+   ],
+   "category": "leukemia",
+   "brands": [
+    "Komzifti"
+   ],
+   "codes": [
+    "KO-539"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ziftomenib"
+  },
+  {
+   "name": "Zilovertamab Vedotin",
+   "aliases": [
+    "zilovertamab vedotin"
+   ],
+   "category": "leukemia",
+   "codes": [
+    "MK-2140",
+    "VLS-101"
+   ],
+   "source": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/zilovertamab-vedotin"
+  }
+ ],
+ "generic": [
+  "3+7",
+  "allogeneic cd34+-enriched and cd45ra-depleted pbscs",
+  "anthracycline",
+  "anti-bcma car-t",
+  "anti-cd19 car-t cells",
+  "autologous baffr-targeting car t cells",
+  "autologous cd5 car t-cells",
+  "azacytidine cytarabine aclacinomycin chidamide venetoclax granulocyte colony-stimulating factor",
+  "btk inhibitor",
+  "car-t",
+  "car-t cell",
+  "car-t cell therapy",
+  "car-t cells",
+  "car-t cells chimeric antigen receptor t cells",
+  "car-t therapy",
+  "cd19 car t cells",
+  "cd19 car-t cells",
+  "cd19-directed chimeric antigen receptor t cells",
+  "cd22 cd19 dual-target car-t cells",
+  "cd22cart",
+  "cd5 car t-cells",
+  "cd7 car-t cell",
+  "chimeric antigen receptor t-cell therapy",
+  "consolidation therapy",
+  "cord blood graft",
+  "corticosteroids",
+  "cytokine induced memory-like natural killer cells",
+  "daunorubicin or idarubicin",
+  "daunorubicin+cytarabine",
+  "fludarabine and cyclophosphamide",
+  "functional tests",
+  "hva",
+  "hyper-cvad",
+  "intrathecal triple therapy",
+  "itmha",
+  "lisaftoclax+azacitidine",
+  "lisaftoclax+daunorubicin+cytarabine",
+  "lisaftoclax+homoharringtonine+cytarabine+aclarubicin",
+  "maintenance",
+  "maintenance therapy",
+  "mbucy conditioning regimen",
+  "newly matched donor-derived cd5 car t-cells",
+  "nk cell",
+  "nk cells",
+  "peripheral blood stem cell",
+  "previous stem-cell transplantation donor-derived cd5 car t-cells",
+  "rituximab cyclophosphamide doxorubicin vincristine and prednisone",
+  "t cell targeting cd7 chimeric antigen receptor",
+  "tki",
+  "tyrosine kinase inhibitor",
+  "unrelated umbilical cord blood",
+  "vrd-based regimen"
+ ]
+}

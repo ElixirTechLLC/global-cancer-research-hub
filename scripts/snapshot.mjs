@@ -289,16 +289,28 @@ async function fdaStatus(names) {
   // Brand names first (labels for cell therapies and some combinations are only findable that way), then the generic name.
   const [generic, ...others] = names;
   const tries = [...others.map((b) => `openfda.brand_name:"${b}"`), `openfda.generic_name:"${generic}"`, ...others.map((b) => `"${b}"`)];
+  let best = null;
   for (const q of tries) {
-    const d = await get(`https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=5`);
+    const d = await get(`https://api.fda.gov/drug/label.json?search=${encodeURIComponent(q)}&limit=10`);
     await sleep(350);
     const results = d?.results || [];
     // Prefer the original (NDA/BLA) application over generics (ANDA).
-    const label = results.find((r) => /^(NDA|BLA)/.test(r.openfda?.application_number?.[0] || '')) || (q.startsWith('"') ? results.find((r) => (r.indications_and_usage || []).length) : results[0]);
+    let label = results.find((r) => /^(NDA|BLA)/.test(r.openfda?.application_number?.[0] || '')) || (q.startsWith('"') ? results.find((r) => (r.indications_and_usage || []).length) : results[0]);
     if (!label) continue;
+    // Old generic drugs have many labels; if the one picked does not cover leukemia but another in the same result does, use that one.
+    const covers = (r) => LEUK.test((r.indications_and_usage || []).join(' '));
+    if (!covers(label)) label = results.find(covers) || label;
     const indic = (label.indications_and_usage || []).join(' ').replace(/^\s*1\s+INDICATIONS AND USAGE\s*/i, '').replace(/\(\s*\d+(\.\d+)?\s*\)/g, '').replace(/\s+/g, ' ').trim();
     const o = label.openfda || {};
     const out = { label: true, leukemia: LEUK.test(indic), brand: (o.brand_name || [])[0] || others[0] || '', maker: (o.manufacturer_name || [])[0] || '', app: (o.application_number || [])[0] || '', classes: (o.pharm_class_epc || []).map((x) => x.replace(/\s*\[EPC\]/, '')), indications: indic.slice(0, 900), setid: (o.spl_set_id || [])[0] || label.set_id || '', revised: ymd(label.effective_time) };
+    // A drug can have several labels (brands, generics). Keep looking until one covers leukemia; otherwise use the first found.
+    if (!out.leukemia) { best ||= out; continue; }
+    best = out;
+    break;
+  }
+  if (!best) return { label: false };
+  {
+    const out = best;
     if (out.brand) {
       // Earliest original approval across every application that carries this brand name (the first one may since be discontinued).
       const f = await get(`https://api.fda.gov/drug/drugsfda.json?search=${encodeURIComponent(`products.brand_name:"${out.brand}"`)}&limit=20`);
@@ -309,7 +321,6 @@ async function fdaStatus(names) {
     }
     return out;
   }
-  return { label: false };
 }
 async function emaIndex() {
   const d = await get('https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json', { ua: BROWSER_UA });
@@ -374,8 +385,11 @@ for (const [name, d] of wantedDrugs) {
   const entry = (status.drugs[name] ||= {});
   const names = d.search || [name];
   if (ema) entry.ema = emaStatus(ema, names);
-  if (stale(entry) && budget > 0 && !limited) {
-    try { entry.fda = await fdaStatus(names); entry.checked = TODAY; budget--; }
+  // Re-check when the entry is old, or when the names it was searched under have changed (new brand or code names).
+  const searched = names.join('|');
+  const recheck = process.env.FDA_RECHECK === 'other' && entry.fda?.label && !entry.fda.leukemia;
+  if ((stale(entry) || entry.names !== searched || recheck) && budget > 0 && !limited) {
+    try { entry.fda = await fdaStatus(names); entry.checked = TODAY; entry.names = searched; budget--; }
     catch (err) { if (err.rateLimited) { limited = true; warnings.push('openFDA rate limit reached; remaining drug statuses will be refreshed on the next run.'); } else console.error(`fda ${name}: ${err.message}`); }
   }
 }
