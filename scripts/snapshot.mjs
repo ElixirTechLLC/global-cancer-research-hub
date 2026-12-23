@@ -143,7 +143,7 @@ function buildDrugs(open) {
     .sort((a, b) => b.trials - a.trials || (PHASE_RANK[b.top] || 0) - (PHASE_RANK[a.top] || 0));
 }
 
-const eventKey = (ev) => `${ev.type}:${ev.id || ev.url}:${ev.to || ''}`;
+const eventKey = (ev) => `${ev.type}:${ev.id || ev.url}:${ev.to || ''}:${ev.type === 'approval' ? ev.date : ''}`;
 function mergeEvents(prev, fresh) {
   const map = new Map(prev.filter((ev) => ev.date >= SINCE).map((ev) => [eventKey(ev), ev]));
   for (const ev of fresh) if (ev.date && ev.date >= SINCE) map.set(eventKey(ev), ev);
@@ -231,6 +231,57 @@ async function fdaApprovals() {
   return all;
 }
 
+// Fallback when the FDA web page cannot be reached (it refuses requests from some cloud networks, GitHub's included):
+// the FDA's data service, openFDA. An efficacy supplement counts for a cancer only if the label section that changed in the
+// same month ("recent major changes" → Indications and Usage, subsection 1.x) is about that cancer. A first approval counts
+// if the new label's approved uses mention it. Cell therapies are regulated separately and are not in this data.
+async function fdaApprovalsFromOpenFda() {
+  const since = SINCE.replace(/-/g, ''), today = TODAY.replace(/-/g, '');
+  const out = [];
+  let skip = 0, total = Infinity;
+  while (skip < total && skip < 4000) {
+    const p = new URLSearchParams({ search: `submissions.submission_status_date:[${since} TO ${today}] AND submissions.submission_status:AP`, limit: '100', skip: String(skip) });
+    const d = await get(`https://api.fda.gov/drug/drugsfda.json?${p}`);
+    total = d?.meta?.results?.total || 0;
+    for (const r of d?.results || []) {
+      if (!/^(NDA|BLA)/.test(r.application_number || '')) continue;
+      const subs = (r.submissions || []).filter((x) => x.submission_status === 'AP' && x.submission_status_date >= since && ((x.submission_type === 'ORIG' && (/^BLA/.test(r.application_number) || /^TYPE 1(\b|\/)/.test(x.submission_class_code || ''))) || x.submission_class_code === 'EFFICACY'));
+      if (!subs.length) continue;
+      const label = (await get(`https://api.fda.gov/drug/label.json?search=${encodeURIComponent(`openfda.application_number:"${r.application_number}"`)}&limit=1`))?.results?.[0];
+      await sleep(300);
+      if (!label) continue;
+      const indic = (label.indications_and_usage || []).join(' ').replace(/\s+/g, ' ');
+      const rmc = (label.recent_major_changes || []).join(' ').replace(/\s+/g, ' ');
+      const brand = (label.openfda?.brand_name || [r.products?.[0]?.brand_name]).filter(Boolean)[0] || r.application_number;
+      const generic = ((label.openfda?.generic_name || [])[0] || '').toLowerCase();
+      for (const x of subs) {
+        const date = ymd(x.submission_status_date);
+        let about = [];
+        if (x.submission_type === 'ORIG') about = [{ heading: 'first approval', text: indic }];
+        else {
+          // e.g. "Indications and Usage, Previously Untreated CLL ( 1.3 ) 10/2026"
+          for (const m of rmc.matchAll(/Indications? and Usage,?\s*([^()]*?)\(\s*([\d.,\s]+)\)\s*(\d{1,2})\/(\d{4})/g)) {
+            const months = Math.abs((+m[4] * 12 + +m[3]) - (+date.slice(0, 4) * 12 + +date.slice(5, 7)));
+            if (months > 1) continue;
+            for (const num of m[2].split(',').map((n) => n.trim()).filter((n) => /^1\.\d+$/.test(n))) {
+              // The full text of that subsection: from its last heading to the next subsection heading.
+              const start = indic.lastIndexOf(` ${num} `);
+              const rest = start < 0 ? '' : indic.slice(start + num.length + 2);
+              const end = rest.search(/\s1\.\d+\s+[A-Z]/);
+              const body = (end < 0 ? rest : rest.slice(0, end)).trim();
+              about.push({ heading: (m[1].trim() || body.split(/ [A-Z][A-Za-z-]+ is indicated| is indicated/)[0]).slice(0, 140), text: `${m[1]} ${body}` });
+            }
+          }
+        }
+        for (const a of about) out.push({ type: 'approval', src: 'openfda', date, drug: brand, generic, sponsor: r.sponsor_name || '', kind: x.submission_type === 'ORIG' ? `First FDA approval of ${brand}${generic ? ` (${generic})` : ''}` : `FDA approves a new or changed use for ${brand}${generic ? ` (${generic})` : ''}: ${a.heading}`, url: `https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=${r.application_number.replace(/\D/g, '')}`, text: a.text.slice(0, 1500), app: r.application_number });
+      }
+    }
+    skip += 100;
+    await sleep(300);
+  }
+  return out;
+}
+
 // ---- Drug status: FDA label (openFDA) and EU authorisation (EMA medicines data), cached and refreshed gradually.
 const LEUK = /leuk(a)?emia/i;
 const ymd = (s) => (s ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` : '');
@@ -288,17 +339,26 @@ for (const root of roots) {
 if (process.exitCode) { console.error('Stopping: nothing was written.'); process.exit(1); }
 
 // FDA approvals (non-critical: on failure the last good approvals stay and are marked stale).
+let approvals = null, approvalsSource = 'fda-list';
 try {
-  const approvals = await fdaApprovals();
-  for (const b of built) {
-    const re = CANCER_RE[b.root.slug];
-    const mine = re ? approvals.filter((a) => re.test(a.text)).map(({ text, ...rest }) => rest) : [];
-    b.feed.events = mergeEvents(b.feed.events.filter((ev) => ev.type !== 'approval'), mine);
-    b.feed.approvalsAsOf = TODAY;
-    console.log(`[${b.root.slug}] ${b.feed.events.filter((ev) => ev.type === 'approval').length} FDA approvals in window`);
-  }
+  if (process.env.FORCE_OPENFDA) throw new Error('forced');
+  approvals = await fdaApprovals();
 } catch (err) {
-  warnings.push(`FDA approvals list could not be read (${err.message}); approvals shown are from the last successful run.`);
+  console.log(`FDA approvals page not available (${err.message}); using openFDA label-change data instead.`);
+  approvalsSource = 'openfda';
+  try { approvals = await fdaApprovalsFromOpenFda(); } catch (err2) { warnings.push(`FDA approvals could not be refreshed from the FDA page or from openFDA (${err2.message}); approvals shown are from the last successful run.`); }
+}
+if (approvals && process.env.DEBUG_APPROVALS) for (const b of built) console.log('matched before merge:', approvals.filter((x) => CANCER_RE[b.root.slug]?.test(x.text)).map((x) => `${x.date} ${x.drug}: ${x.kind.slice(0, 110)}`));
+if (approvals) for (const b of built) {
+  const re = CANCER_RE[b.root.slug];
+  const mine = re ? approvals.filter((a) => re.test(a.text)).map(({ text, ...rest }) => rest) : [];
+  // From the FDA page: replace the whole set. From openFDA: keep earlier page-sourced items and add anything new for a drug.
+  const earlier = approvalsSource === 'fda-list' ? [] : b.feed.events.filter((ev) => ev.type === 'approval' && ev.src === 'fda-list');
+  const fresh = mine.filter((m) => !earlier.some((ev) => (ev.drug || '').toLowerCase() === (m.drug || '').toLowerCase() && Math.abs(new Date(ev.date) - new Date(m.date)) < 45 * 864e5));
+  b.feed.events = mergeEvents([...b.feed.events.filter((ev) => ev.type !== 'approval'), ...earlier], fresh);
+  b.feed.approvalsAsOf = TODAY;
+  b.feed.approvalsSource = approvalsSource;
+  console.log(`[${b.root.slug}] ${b.feed.events.filter((ev) => ev.type === 'approval').length} FDA approvals in window (source: ${approvalsSource}, ${fresh.length} added)`);
 }
 
 // Drug status (non-critical, cached).
