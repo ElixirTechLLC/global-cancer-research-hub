@@ -1127,8 +1127,8 @@
         <p>It is a non-commercial project: it carries no advertising or sponsorship, and it does not sell or collect visitor data (see <a href="#/privacy">Privacy</a>).</p>
         <h2 style="margin-top:34px">Medical review</h2>
         <p>${REVIEW?.name ? `Medical content is reviewed by ${e(REVIEW.name)}${REVIEW.credentials ? `, ${e(REVIEW.credentials)}` : ''}.` : 'No clinician has reviewed this site yet, and each page says so. A named haematologist reviewer and review dates will be shown on every page before public launch.'}</p>
-        <h2 style="margin-top:34px">How AI is used</h2>
-        <p>The site's code and the first drafts of its written text were produced with an AI assistant (Claude, made by Anthropic). Each medical statement was then checked against the source it cites in separate AI-run fact-checks, which reworded or removed statements the sources did not support. In November 2026 a panel of independent AI reviewers examined the site and its findings were acted on. None of this replaces review by a clinician. Trial listings, drug approval status and research-paper lists are not written by AI: they are pulled automatically from the registries and agencies listed below.</p>
+        <h2 style="margin-top:34px">How statements are fact-checked</h2>
+        <p>Each medical statement is checked against the source it cites in AI-run fact-checks, which reword or remove statements the sources do not support. In November 2026 a panel of independent AI reviewers examined the site and its findings were acted on. None of this replaces review by a clinician. Trial listings, drug approval status and research-paper lists are pulled automatically from the registries and agencies listed below.</p>
         <h2 style="margin-top:34px">Clinical trial registries</h2>
         <p class="lead">Trials are registered in many different registries worldwide. We show live results where a registry offers open data access, and link directly to the registry's own search where it does not.</p>
         <div class="table-scroll"><table class="data"><thead><tr><th>Registry</th><th>Covers</th><th>How we use it</th></tr></thead><tbody>
