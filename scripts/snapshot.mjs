@@ -197,7 +197,11 @@ async function runCancer(root) {
 
 // ---- FDA approvals: the agency's own list of oncology and hematologic-malignancy approval announcements.
 // Each row is one approval action with FDA's headline, so an entry is matched on what was approved, not on what a label mentions.
-const FDA_LIST = 'https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancer-hematologic-malignancies-approval-notifications';
+// The page has moved before; the addresses are tried in order.
+const FDA_LISTS = [
+  'https://www.fda.gov/drugs/cancer-approvals/oncology-cancerhematologic-malignancies-approval-notifications',
+  'https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancer-hematologic-malignancies-approval-notifications'
+];
 const CANCER_RE = {
   leukemia: /leuk(a)?emia|\b(AML|CLL|CML|APL|B-ALL|T-ALL)\b/, lymphoma: /lymphoma|macroglobulinemia/i, myeloma: /myeloma/i, breast: /breast cancer/i,
   lung: /lung cancer|\bNSCLC\b|\bSCLC\b/i, colorectal: /colorectal|colon cancer|rectal cancer/i, prostate: /prostate cancer/i, brain: /glioma|glioblastoma|astrocytoma|brain tumor/i
@@ -205,7 +209,11 @@ const CANCER_RE = {
 const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#039;|&rsquo;|&#8217;/g, "'").replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 async function fdaApprovals() {
-  const html = await get(FDA_LIST, { text: true, ua: BROWSER_UA });
+  let html = null, lastError;
+  for (const url of FDA_LISTS) {
+    try { html = await get(url, { text: true, ua: BROWSER_UA, tries: 2 }); if (html) break; } catch (err) { lastError = err; }
+  }
+  if (!html) throw lastError || new Error('no response');
   const rows = [...html.matchAll(/<tr[^>]*>\s*<td[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/g)];
   const all = [];
   for (const [, href, rawTitle, rawDesc] of rows) {
